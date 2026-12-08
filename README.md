@@ -6,6 +6,12 @@
 
 [![Verify released evidence](https://github.com/GhostDriftTheory/coffeebench-assurance/actions/workflows/verify.yml/badge.svg)](https://github.com/GhostDriftTheory/coffeebench-assurance/actions/workflows/verify.yml)
 
+**Upstream benchmark: CoffeeBench v2 — Sakana AI and KPMG AZSA LLC**
+
+[Official GitHub](https://github.com/SakanaAI/CoffeeBench) · [Research paper](https://arxiv.org/abs/2606.16613) · [Official project](https://pub.sakana.ai/coffeebench/) · [Agent trajectories](https://pub.sakana.ai/coffeebench/trajectories/) · [Dataset](https://huggingface.co/datasets/SakanaAI/coffeebench-trajectories)
+
+[Exact CoffeeBench source revision used in this study](https://github.com/SakanaAI/CoffeeBench/tree/9f9e732f7bce5d233ab5794822a32319cae2c416). This is an independent assurance study, not an official CoffeeBench extension or an endorsed collaboration.
+
 **One mathematical framework for responsible AI economic activity: assurance beyond a profit score, comparable observed implementation effort, and a path toward economically sustainable assurance as complexity grows.**
 
 An AI system that trades, pays, delegates, and changes its plans needs more than a profit score. The ability to generate profit and the ability of an organization to take responsibility for that activity are different questions. Decisions must remain open to scrutiny, legitimate options must remain available, and unfinished obligations must survive changes of evidence and responsibility. Assurance must also be affordable to implement and maintain.
