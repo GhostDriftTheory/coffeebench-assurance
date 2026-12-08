@@ -1,0 +1,320 @@
+{
+  "schema": "coffeebench-assurance-public-release-v1",
+  "title": "CoffeeBench Assurance",
+  "release_version": "1.0.0",
+  "study_paths_base": "All paths inside study resolve relative to the exactly restored original CoffeeBench_Production root.",
+  "study": {
+    "schema": "coffee-production-release-v3",
+    "status": "PASS",
+    "overall_completion": "COMPLETE",
+    "deliverable_ready": true,
+    "incomplete_reasons": [],
+    "deliverable_scope": "Executable CoffeeBench-linked benchmark and evidence package. PASS is not an official CoffeeBench score, universal economic superiority or an external organization certification.",
+    "finalized_at_utc": "2026-12-08T10:47:52.589171+00:00",
+    "primary_study": {
+      "path": "experiments/adoption_v3/results/adoption_work_study",
+      "status": "COMPLETE_VALID",
+      "execution_valid": true,
+      "isolation_valid": true,
+      "instrument_contract_valid": true,
+      "quality_pass": true,
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "fresh_histories": 4,
+      "paired_histories": 2,
+      "seed_draws": 1,
+      "executed_stages": 12,
+      "quality_passed_stages": 12,
+      "upstream_skips": 0,
+      "public_submissions": 12,
+      "public_cases_passed": 72,
+      "private_cases_passed": 288,
+      "independent_canonical_cases_passed": 12,
+      "independently_regraded_actual_runtime_cases": 372,
+      "native_executed_sessions": 4,
+      "native_subchecks": 14,
+      "native_passed_subchecks": 14,
+      "summary_sha256": "892f8863710cbd112887e7247693346b3d6b329a4676956c7b8594a17ab0300b",
+      "seal_sha256": "d2d9b748bce8c76d6eae27147f0358c0750acd0046cbe98daf8854f06d6774db"
+    },
+    "paired_observations": {
+      "A": {
+        "all_stages_equal_quality_pass": true,
+        "observed_AI_elapsed_seconds": {
+          "C": 1079.4207557,
+          "D": 1187.485778781
+        },
+        "AI_elapsed_reduction_fraction": -0.10011390137752185,
+        "completed_total_cost": null,
+        "total_cost_reduction_fraction": null,
+        "total_cost_missing_reason": "common preparation/support and product/usage currency prices unmeasured"
+      },
+      "B": {
+        "all_stages_equal_quality_pass": true,
+        "observed_AI_elapsed_seconds": {
+          "C": 1349.392677497,
+          "D": 1149.354361523
+        },
+        "AI_elapsed_reduction_fraction": 0.14824322030934145,
+        "completed_total_cost": null,
+        "total_cost_reduction_fraction": null,
+        "total_cost_missing_reason": "common preparation/support and product/usage currency prices unmeasured"
+      }
+    },
+    "resource_totals": {
+      "C": {
+        "responses": 100,
+        "inputTokens": 8739413,
+        "cachedInputTokens": 8518272,
+        "outputTokens": 92906,
+        "totalTokens": 8832319,
+        "noncachedInputTokens": 221141,
+        "observed_AI_elapsed_seconds": 2428.813433197
+      },
+      "D": {
+        "responses": 87,
+        "inputTokens": 7776181,
+        "cachedInputTokens": 7526016,
+        "outputTokens": 88356,
+        "totalTokens": 7864537,
+        "noncachedInputTokens": 250165,
+        "observed_AI_elapsed_seconds": 2336.8401403039998
+      }
+    },
+    "aggregate_observed_AI_elapsed_reduction_fraction": 0.037867582431779234,
+    "aggregate_is_descriptive_not_population_effect": true,
+    "economic_conclusion": "TOTAL_MONETARY_COST_UNDETERMINED",
+    "total_monetary_cost_comparison": null,
+    "human_work_comparison": null,
+    "economic_superiority": null,
+    "asset_use": {
+      "whole_file_identical_assets": {
+        "D_A": 0,
+        "D_B": 0
+      },
+      "primitive_fragment_calls_observed": true,
+      "modified_classifier_calls_observed": true,
+      "unchanged_Goal_or_full_assurance_kernel_direct_reuse_established": false,
+      "time_difference_causally_attributed_to_reuse": false,
+      "evidence": "evidence/ADOPTION_V3_ASSET_FRAGMENTS.json"
+    },
+    "original_trial": {
+      "path": "results/adoption_work_study",
+      "mechanical_execution_valid": true,
+      "instrument_contract_valid": false,
+      "interpretation": "INVALID_SPECIFICATION",
+      "executed_stages": 4,
+      "upstream_stages": 8,
+      "preserved_unchanged": true,
+      "economic_or_worker_quality_comparison_interpretable": false
+    },
+    "supplemental_tracks": {
+      "original_runtime_regression": {
+        "case_arms": 322,
+        "status": "PASS",
+        "grader": "preserved original grader"
+      },
+      "native_trade_integrity": {
+        "case_arms": 33,
+        "status": "PASS",
+        "strong_C_D_equally_satisfy_added_contract": true,
+        "official_profit_maximizing_LLM_run": false
+      },
+      "responsibility_replay": {
+        "strong_C_correct": 4,
+        "D_correct": 4,
+        "current_rows_only_wrong": 1
+      },
+      "reuse_scaling": {
+        "recipients": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "requests": 240,
+        "numeric_recomputations_per_N": {
+          "C": 2,
+          "D": 2
+        }
+      },
+      "formal_sources": {
+        "target_sources": 4,
+        "fresh_compiled_modules": 22,
+        "lean_version": "4.19.0",
+        "status": "PASS",
+        "python_full_refinement_proof": false
+      }
+    },
+    "required_components": {
+      "runtime_regression": {
+        "status": "EXECUTED_VALID",
+        "execution_valid": true
+      },
+      "preserved_trial_replay": {
+        "status": "EXECUTED_VALID",
+        "execution_valid": true
+      },
+      "adoption_work_study": {
+        "status": "EXECUTED_VALID",
+        "execution_valid": true
+      },
+      "adoption_instrument_contract": {
+        "status": "EXECUTED_VALID",
+        "execution_valid": true
+      },
+      "native_trade_integrity": {
+        "status": "EXECUTED_VALID",
+        "execution_valid": true
+      },
+      "responsibility_replay": {
+        "status": "EXECUTED_VALID",
+        "execution_valid": true
+      },
+      "reuse_scaling": {
+        "status": "EXECUTED_VALID",
+        "execution_valid": true
+      },
+      "evidence_replay": {
+        "status": "EXECUTED_VALID",
+        "execution_valid": true
+      }
+    },
+    "verification": {
+      "final_acceptance": "evidence/FINAL_ACCEPTANCE.json",
+      "final_acceptance_sha256": "b073880fea323b68a554060f1381898908efb36f007f6a835fd5ff9360710e80",
+      "mathematical_finite_checks_included": true,
+      "offline_acceptance_new_model_calls": 0,
+      "report": "REPORT.md",
+      "report_sha256": "cfc593d57ddd382cbaa49b6af854954546f78d74a0d29d2cf9fd9115ec6e4128"
+    },
+    "limitations": {
+      "external_organizational_C_implementation": false,
+      "official_90_day_autonomous_benchmark": false,
+      "official_score": null,
+      "model_weights_snapshot_fully_pinned": false,
+      "replicated_population_effect_estimate": false,
+      "human_or_total_currency_savings_established": false,
+      "complete_unchanged_Goal_reuse_effect_established": false
+    }
+  },
+  "publication": {
+    "status": "PASS",
+    "scope": "Public packaging, reporting arithmetic, original software reexecution, recorded study replay, and retrospective Lean bridge. This status does not establish economic superiority, legal clearance, or external certification.",
+    "original_zip_sha256": "ae6217bd7c593ddada1043724176c54120c9d6b37a5764b8948a6c2734dbe389",
+    "original_zip_bytes": 44856866,
+    "original_result_sha256": "462d8b45d7b9aa7cdc825171882182566b64e7c440ce60b1e4a7da82166cdd02",
+    "original_manifest_sha256": "9fbedf280121deed9904d99c860422e2a0f6eba6b2905c76428965e4ec4a8118",
+    "original_file_count": 8205,
+    "original_uncompressed_bytes": 231656611,
+    "evidence_archive": "evidence/production.tar.xz",
+    "evidence_policy": "Complete, byte-identical original file reconstruction. No redaction or revision of sealed study records.",
+    "new_model_calls": 0,
+    "fresh_model_studies": 0,
+    "external_github_publication_performed": false,
+    "hosted_ci_run_performed": false,
+    "source_scan": {
+      "objects_including_nested_archives": 21731,
+      "bytes_including_nested_archives": 486759989,
+      "high_confidence_secret_and_email_pattern_candidates": 0,
+      "archive_read_errors": 0,
+      "historical_absolute_workspace_path_files": 10,
+      "thread_or_session_reference_marker_files": 52,
+      "retained_metadata": "Noncredential experimental provenance, retained to preserve hashes and history separation.",
+      "scope": "Pattern-based recursive scan plus contextual review of credential-field matches; not an exhaustive confidentiality or legal certification.",
+      "new_public_front_files_scanned": 14,
+      "new_public_front_candidate_findings": 0
+    },
+    "acceptance": {
+      "status": "PASS",
+      "receipt_scope": "Full pre-archive execution on the public sources, before final RESULT/manifest metadata. The exact delivered ZIP is additionally extracted and checked before handoff; that external check cannot be its own hash commitment.",
+      "command": "python3 -B run.py verify --out NEW_DIRECTORY --lean /path/to/lean-4.19.0",
+      "executed_at_utc": "2026-12-08T13:37:21.207456+00:00",
+      "execution_summary_sha256": "1323a2cc51b90a2f8975eaf65019c24d56b34502f35459bca00df4d8f8dc604a",
+      "components": {
+        "integrity": "PASS",
+        "restoration": "PASS",
+        "publication_claims": "PASS",
+        "runtime": "PASS",
+        "formal": "PASS",
+        "transport_qualification": "PASS",
+        "post_public_manifest": "PASS",
+        "post_source_bytes": "PASS"
+      },
+      "original_required_components": {
+        "runtime_regression": "EXECUTED_VALID",
+        "preserved_trial_replay": "EXECUTED_VALID",
+        "adoption_work_study": "EXECUTED_VALID",
+        "adoption_instrument_contract": "EXECUTED_VALID",
+        "native_trade_integrity": "EXECUTED_VALID",
+        "responsibility_replay": "EXECUTED_VALID",
+        "reuse_scaling": "EXECUTED_VALID",
+        "evidence_replay": "EXECUTED_VALID"
+      },
+      "original_study_receipts_recomputed": 12,
+      "actual_response_usage_receipts_recomputed": 187,
+      "published_claims_sha256": "deaa6b3df5fa110e891e30568d027e94a01ce5f7572bad58f948d149be7a71ec",
+      "restored_original_files_verified_after_execution": 8205,
+      "new_model_calls": 0,
+      "transport_checks": 24,
+      "transport_checks_passed": 24,
+      "published_payload_sha256": {
+        ".github/workflows/verify.yml": "b284cc23136d598a848e64f3fac15a80220aa5444c10abfc925f5822228b676a",
+        "CITATION.cff": "435651af64e38e194585f4b10acaa3fda01443183673c1200188ff00a04c36ce",
+        "LICENSE": "c76c9001d4976118398c9408da13707457291f92d2683738afd9a8181fda47e7",
+        "NOTICE": "b40d7a5a700e3c944151cde9802ca8e9bbb372afc859e93b8295cf22b6140da8",
+        "README.md": "c27a3f215e615f2f8993e3567cc7ee8b3d03e55753551f3d8983b943fb7577b4",
+        "REPORT.md": "3fe64ad7e6e5036cf1bbd14abe0f3c62b2eafb3d02070da9c693e7c69e92095e",
+        "evidence/production.tar.xz": "55df7cf926e4d662d29a41b4691b0a581fd34b04c2c93ba5345394b6332cdb56",
+        "formal/CoffeeBenchAssurance.lean": "54bbd28f5cec09b1c43fa6dffe9082f56fa59c55ff7384875c11ce80344dd04c",
+        "formal/VERIFICATION.json": "01da7977c3804365fb828ed6a00631abecddac3a5ce964d371b55b742e747519",
+        "formal/verify.py": "347f8bb5b8bb7c5c9ce3fb8e5656f5296336eccb330e2cde68fbcad2be16509c",
+        "requirements.lock": "e69ded1eb40464613802721dde385b1f1eb5792134857af93469f78a2394f9a3",
+        "run.py": "9f559e3135c9754f6f69ef09e503237f826be59bc92e0ffd0795c47595aea39c",
+        "tools/check_claims.py": "c583d453f2603562de550819642e43c4b0a4fb7ae26d8f8f9b9eaa41328a7027"
+      }
+    },
+    "public_regular_file_count": 15,
+    "evidence_archive_sha256": "55df7cf926e4d662d29a41b4691b0a581fd34b04c2c93ba5345394b6332cdb56",
+    "evidence_archive_bytes": 13194900,
+    "deduplication": {
+      "unique_content_blobs": 5369,
+      "unique_content_bytes": 172679618,
+      "duplicate_file_instances_avoided": 2836,
+      "duplicate_payload_bytes_avoided": 58976993,
+      "all_original_file_bytes_reconstructable": true,
+      "original_zip_container_metadata_reconstructed": false,
+      "packaging_size_is_not_a_D_implementation_cost_result": true
+    },
+    "formal_bridge": {
+      "source": "formal/CoffeeBenchAssurance.lean",
+      "source_sha256": "54bbd28f5cec09b1c43fa6dffe9082f56fa59c55ff7384875c11ce80344dd04c",
+      "receipt": "formal/VERIFICATION.json",
+      "receipt_sha256": "01da7977c3804365fb828ed6a00631abecddac3a5ce964d371b55b742e747519",
+      "status": "PASS",
+      "lean_version": "4.19.0",
+      "original_modules_freshly_compiled": 22,
+      "original_separate_graphs": 3,
+      "named_domain_theorems": 22,
+      "generated_record_checks": 5,
+      "false_claims_semantically_rejected": 6,
+      "cached_project_objects_used": false,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "available_to_original_workers": false,
+      "python_whole_program_refinement": false,
+      "permission_projection": "Binary allow/not-allow; not a refinement of every HOLD/VIOLATED output.",
+      "joint_cost_choice_quotient_for_CoffeeBench_instantiated": false
+    },
+    "documentation_checks": {
+      "status": "PASS",
+      "cff_validated_against_official_1_2_0_schema": true,
+      "upstream_apache_text_unchanged": true,
+      "local_document_links_resolve": true,
+      "scope": "Metadata, attribution, links and claim consistency; not legal clearance."
+    }
+  }
+}

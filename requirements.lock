@@ -1,0 +1,7 @@
+# Offline Python verification uses the Python 3.12 standard library only.
+# Original and public release checks: Python 3.12.16.
+# Native isolation requires Linux, bubblewrap and util-linux unshare.
+# Recorded original tools: bubblewrap 0.12.0, util-linux 2.41.5.
+# A successful real user/network namespace probe is mandatory; versions alone do not suffice.
+# Fresh formal verification requires Lean 4.19.0 (no Mathlib or new network resolution).
+# This file records tested requirements; it is not a complete OS image lock.

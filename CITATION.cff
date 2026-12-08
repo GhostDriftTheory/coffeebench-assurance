@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: >-
+  Cite this public research artifact when using its assurance implementation,
+  proofs, or experiment records. Cite upstream CoffeeBench separately when using
+  the benchmark. Research and verification permissions are in LICENSE.
+title: "CoffeeBench Assurance: Mathematical Foundations for Responsible AI Economies"
+type: software
+version: 1.0.0
+date-released: 2026-12-08
+authors:
+  - name: "AI Assurance, Inc."
+abstract: >-
+  A public research artifact connecting finite mathematical assurance models,
+  Lean proofs, native CoffeeBench controls, and recorded AI implementation work.
+  It studies economic integrity, legitimate choices, auditability, responsibility
+  continuity, and assurance economics, with explicit evidence boundaries and
+  reproducible positive, null, and adverse observations.
+keywords:
+  - AI assurance
+  - CoffeeBench
+  - formal verification
+  - Lean 4
+  - auditability
+  - responsibility
+  - implementation economics
+references:
+  - type: software
+    title: "CoffeeBench: Benchmarking Long-Horizon LLM Agents in Heterogeneous Multi-Agent Economies"
+    repository-code: "https://github.com/SakanaAI/CoffeeBench"
+    commit: "9f9e732f7bce5d233ab5794822a32319cae2c416"
+    version: 2.0.0
+    authors:
+      - family-names: Sugiura
+        given-names: Issa
+      - family-names: Hattori
+        given-names: Daichi
+      - family-names: Araragi
+        given-names: Kazuo
+      - family-names: Ogawa
+        given-names: Keita
+      - family-names: Onose
+        given-names: Shota
+      - family-names: Makino
+        given-names: Taro
+      - family-names: Usuki
+        given-names: Teppei
+      - family-names: Ishida
+        given-names: Takashi
+  - type: software
+    title: "ResponsibilityOS foundations"
+    repository-code: "https://github.com/GhostDriftTheory/responsibility-os-foundations"
+    commit: "7c3f08d5abd07ee00b5f48ae2601386923302387"
+    authors:
+      - name: "AI Assurance, Inc."
+  - type: software
+    title: "Beacon finite-closure foundations"
+    repository-code: "https://github.com/GhostDriftTheory/beacon-finite-closure-foundations"
+    commit: "53bb250c5906fdca613ffbdbb512673273d299c7"
+    authors:
+      - name: "AI Assurance, Inc."
+  - type: software
+    title: "Assurance economics"
+    repository-code: "https://github.com/GhostDriftTheory/beacon-finite-closure-economics"
+    commit: "0451ddcdfe8bf546e85adfd5b2c7150aa3a0fb18"
+    authors:
+      - name: "AI Assurance, Inc."

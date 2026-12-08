@@ -1,0 +1,62 @@
+{
+  "schema": "coffeebench-assurance-manifest-v1",
+  "scope": "Complete public artifact bytes, excluding this manifest. Original evidence is separately pinned and reconstructed exactly. Hashes are not signatures or external certification.",
+  "files": {
+    ".github/workflows/verify.yml": {
+      "sha256": "b284cc23136d598a848e64f3fac15a80220aa5444c10abfc925f5822228b676a",
+      "size_bytes": 1570
+    },
+    "CITATION.cff": {
+      "sha256": "435651af64e38e194585f4b10acaa3fda01443183673c1200188ff00a04c36ce",
+      "size_bytes": 2468
+    },
+    "LICENSE": {
+      "sha256": "c76c9001d4976118398c9408da13707457291f92d2683738afd9a8181fda47e7",
+      "size_bytes": 15413
+    },
+    "NOTICE": {
+      "sha256": "b40d7a5a700e3c944151cde9802ca8e9bbb372afc859e93b8295cf22b6140da8",
+      "size_bytes": 2898
+    },
+    "README.md": {
+      "sha256": "c27a3f215e615f2f8993e3567cc7ee8b3d03e55753551f3d8983b943fb7577b4",
+      "size_bytes": 11502
+    },
+    "REPORT.md": {
+      "sha256": "3fe64ad7e6e5036cf1bbd14abe0f3c62b2eafb3d02070da9c693e7c69e92095e",
+      "size_bytes": 28404
+    },
+    "RESULT.json": {
+      "sha256": "14bf9c371bd84cdbf465e4bbe24a5577fbd3210e864b4c91fa52463e98681a42",
+      "size_bytes": 13483
+    },
+    "evidence/production.tar.xz": {
+      "sha256": "55df7cf926e4d662d29a41b4691b0a581fd34b04c2c93ba5345394b6332cdb56",
+      "size_bytes": 13194900
+    },
+    "formal/CoffeeBenchAssurance.lean": {
+      "sha256": "54bbd28f5cec09b1c43fa6dffe9082f56fa59c55ff7384875c11ce80344dd04c",
+      "size_bytes": 12797
+    },
+    "formal/VERIFICATION.json": {
+      "sha256": "01da7977c3804365fb828ed6a00631abecddac3a5ce964d371b55b742e747519",
+      "size_bytes": 12206
+    },
+    "formal/verify.py": {
+      "sha256": "347f8bb5b8bb7c5c9ce3fb8e5656f5296336eccb330e2cde68fbcad2be16509c",
+      "size_bytes": 20688
+    },
+    "requirements.lock": {
+      "sha256": "e69ded1eb40464613802721dde385b1f1eb5792134857af93469f78a2394f9a3",
+      "size_bytes": 523
+    },
+    "run.py": {
+      "sha256": "9f559e3135c9754f6f69ef09e503237f826be59bc92e0ffd0795c47595aea39c",
+      "size_bytes": 29715
+    },
+    "tools/check_claims.py": {
+      "sha256": "c583d453f2603562de550819642e43c4b0a4fb7ae26d8f8f9b9eaa41328a7027",
+      "size_bytes": 12133
+    }
+  }
+}

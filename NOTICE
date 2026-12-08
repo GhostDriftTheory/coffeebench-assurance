@@ -1,0 +1,59 @@
+CoffeeBench Assurance
+Public research artifact, version 1.0.0
+
+Original assurance material and public-edition additions:
+Copyright (c) 2026 AI Assurance, Inc. (株式会社AIアシュアランス).
+Former organization name appearing in historical materials:
+GhostDrift Mathematical Institute / 株式会社GhostDrift数理研究所.
+Historical names and source notices are retained as provenance.
+
+This NOTICE is attribution and source-boundary information. LICENSE contains
+the permissions for AI Assurance, Inc.'s material and a separate unchanged copy
+of the upstream Apache License, Version 2.0. No attribution here implies
+endorsement, a partnership, an audit opinion, or an official benchmark ranking.
+
+COFFEEBENCH
+
+Source: https://github.com/SakanaAI/CoffeeBench
+Pinned commit: 9f9e732f7bce5d233ab5794822a32319cae2c416
+Copyright 2026 Sakana AI and KPMG AZSA LLC.
+License: Apache License, Version 2.0.
+
+The original CoffeeBench source trees are unchanged. They are stored in the
+production evidence archive and restored at:
+  sources/CoffeeBench/
+  experiments/adoption_v3/sources/CoffeeBench/
+
+Each retains its original LICENSE and CITATION.cff. All original source-file
+notices remain present. This public edition adds documentation, a reconstruction
+and verification wrapper, and a formal model bridge outside those source trees.
+The full Apache-2.0 text is also included in this package's root LICENSE.
+
+FORMAL SOURCE PROVENANCE
+
+The source bundle preserves the original bytes and exact source pins of:
+  GhostDriftTheory/responsibility-os-foundations
+    7c3f08d5abd07ee00b5f48ae2601386923302387
+  GhostDriftTheory/beacon-finite-closure-foundations
+    53bb250c5906fdca613ffbdbb512673273d299c7
+  Its locked ResponsibilityOS dependency
+    911660d57f20ae9a38605120375b8ca58713a096
+  GhostDriftTheory/beacon-finite-closure-economics
+    0451ddcdfe8bf546e85adfd5b2c7150aa3a0fb18
+
+Full blob hashes, imports, and source URLs are preserved in the restored
+research/formal_bundle/SOURCES.json and research/source_pins.json. Their source
+lineage belongs to the project's pre-existing assurance research. The new
+formal/CoffeeBenchAssurance.lean is a post-study public-edition addition and
+was not an initial asset supplied to the timed study workers.
+
+The Lean compiler is not redistributed. Obtain Lean 4.19.0 from its official
+distribution and observe that distribution's own terms. Archived project build
+objects and receipts remain as historical evidence; fresh verification rebuilds
+the project sources in separate output directories.
+
+The root custom permissions apply only to material AI Assurance, Inc. owns or
+is entitled to license. They neither relicense third-party material nor narrow
+copyright or patent permissions already granted by an applicable third-party
+license. Cite this artifact using CITATION.cff and retain upstream citations
+when using their respective contributions.
