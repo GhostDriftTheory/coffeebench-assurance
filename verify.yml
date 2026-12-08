@@ -1,0 +1,46 @@
+name: Verify released evidence
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run the complete suite on a prepared isolated Linux runner
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # actions/checkout v6 tag resolved from the official repository on 2026-12-08.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check Python and all released bytes
+        run: |
+          python3 --version
+          python3 -B run.py integrity
+      - name: Reject archive and manifest faults
+        run: python3 -B run.py qualify --out "$RUNNER_TEMP/coffee-transport-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+  complete:
+    if: github.event_name == 'workflow_dispatch' && inputs.full
+    needs: integrity
+    # Configure this label only on a dedicated runner with Python 3.12,
+    # bubblewrap, util-linux, permitted user/network namespaces and Lean 4.19.0.
+    # Pull requests never run this job on a self-hosted machine.
+    runs-on: [self-hosted, linux, x64, coffeebench-assurance]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Fresh software and Lean verification
+        run: python3 -B run.py verify --out "$RUNNER_TEMP/coffee-complete-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
