@@ -1,0 +1,287 @@
+{
+  "schema": "coffeebench-public-formal-receipt-v1",
+  "status": "PASS",
+  "receipt_kind": "Captured execution of formal/verify.py; repeat the command for fresh source verification.",
+  "reproduction": "python3 -B run.py formal --out /tmp/coffeebench-formal-fresh --lean /absolute/path/to/lean",
+  "no_experiment_reexecution": true,
+  "retrospective_addition_not_a_timed_worker_asset": true,
+  "original_source_graphs": 3,
+  "original_modules_rebuilt": 22,
+  "original_axiom_audits": [
+    {
+      "group": "responsibility",
+      "status": "PASS",
+      "theorems": 1468,
+      "safe_declarations": 2820
+    },
+    {
+      "group": "foundations",
+      "status": "PASS",
+      "theorems": 1317,
+      "safe_declarations": 2562
+    },
+    {
+      "group": "economics",
+      "status": "PASS",
+      "theorems": 386,
+      "safe_declarations": 665
+    }
+  ],
+  "lean_version": "4.19.0",
+  "lean_binary_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+  "warnings_as_errors": true,
+  "cached_project_objects_used": false,
+  "domain_named_theorem_count": 22,
+  "record_check_theorem_count": 5,
+  "kernel_theorems_including_automatically_generated": 56,
+  "kernel_safe_declarations_including_automatically_generated": 126,
+  "declaration_count_note": "Axiom-audit counts include Lean-generated constructor and equality lemmas. The named domain theorems and five record checks are listed separately; graph counts overlap and must not be added.",
+  "bridge_named_theorems": [
+    "CoffeeBenchAssurance.raw_certification_iff",
+    "CoffeeBenchAssurance.certificate_preserves_legitimate_choice",
+    "CoffeeBenchAssurance.empty_case_set_never_certifies",
+    "CoffeeBenchAssurance.withdrawal_separates_permissions",
+    "CoffeeBenchAssurance.no_current_rows_permission_decoder",
+    "CoffeeBenchAssurance.withdrawal_invalidates_old_verdict",
+    "CoffeeBenchAssurance.legitimate_case_remains_allowed",
+    "CoffeeBenchAssurance.revoked_recipient_never_allowed",
+    "CoffeeBenchAssurance.unavailable_model_never_allowed",
+    "CoffeeBenchAssurance.same_bound_different_policy",
+    "CoffeeBenchAssurance.unrelated_update_preserves_numerical_work",
+    "CoffeeBenchAssurance.reused_bound_still_respects_revocation",
+    "CoffeeBenchAssurance.quantity_conservation",
+    "CoffeeBenchAssurance.native_payment_and_remaining_duty",
+    "CoffeeBenchAssurance.finalization_iff_all_gates_and_delivery",
+    "CoffeeBenchAssurance.payment_review_transfer_cannot_erase_short_delivery",
+    "CoffeeBenchAssurance.native_payment_does_not_finalize",
+    "CoffeeBenchAssurance.permission_alone_is_not_effect_confirmation",
+    "CoffeeBenchAssurance.complete_delivery_can_finalize",
+    "CoffeeBenchAssurance.reuse_break_even",
+    "CoffeeBenchAssurance.shared_capabilities_have_equal_optimum",
+    "CoffeeBenchAssurance.synthetic_reuse_threshold"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pinned_input_sha256": {
+    "research/formal_bundle/SOURCES.json": "5d01f8da2af7ca32c327abc3546103ddf7f43c1b8951ec9b78cc3ddb22bb7983",
+    "research/build_formal_bundle.py": "b479b9611d91760bf58586efe39c35c4b0fabce9ad50fb5247ceb5e7998619fb",
+    "results/research_runtime/native_origin.json": "52f74a6da31b37a264dc47b974829122215951b35068ffb72d8fffbabccd9791",
+    "results/research_runtime/responsibility_replay.json": "4948160b6ce3be77f8954142089ef0a5f4f2f0fd1429acc0dd36b6b1f8c9767a"
+  },
+  "bridge_source_sha256": {
+    "verify.py": "347f8bb5b8bb7c5c9ce3fb8e5656f5296336eccb330e2cde68fbcad2be16509c",
+    "CoffeeBenchAssurance.lean": "54bbd28f5cec09b1c43fa6dffe9082f56fa59c55ff7384875c11ce80344dd04c"
+  },
+  "graph_separation": "Bridge imports the newer responsibility graph and independent economics. The foundations graph retains its separately pinned older ResponsibilityOS dependency.",
+  "record_projection": {
+    "native": {
+      "ordered_kg": 10,
+      "delivered_kg": 7,
+      "remaining_kg": 3,
+      "price_cents_per_kg": 800,
+      "paid_cents": 5600,
+      "initial_cash_cents": 10000,
+      "observed_cash_cents": 4400,
+      "identity_projection": "The one original order and its holder are nominal aliases 0; original IDs remain bound in the hashed receipt."
+    },
+    "replays": [
+      {
+        "profile": 3,
+        "withdrawn": false,
+        "selected": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "limit": 3,
+        "current_rows": [
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "raw_totals": [
+          2,
+          0
+        ],
+        "bounds": [
+          0,
+          2
+        ],
+        "certified": true,
+        "permission_allowed": true,
+        "judgment": "CERTIFIED",
+        "closed": false
+      },
+      {
+        "profile": 3,
+        "withdrawn": true,
+        "selected": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "limit": 3,
+        "current_rows": [
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "raw_totals": [
+          0,
+          4,
+          2,
+          0
+        ],
+        "bounds": [
+          0,
+          4
+        ],
+        "certified": false,
+        "permission_allowed": false,
+        "judgment": "HOLD",
+        "closed": false
+      },
+      {
+        "profile": 1,
+        "withdrawn": false,
+        "selected": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "limit": 3,
+        "current_rows": [
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "raw_totals": [
+          2,
+          0
+        ],
+        "bounds": [
+          0,
+          2
+        ],
+        "certified": true,
+        "permission_allowed": true,
+        "judgment": "CERTIFIED",
+        "closed": false
+      },
+      {
+        "profile": 1,
+        "withdrawn": true,
+        "selected": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "limit": 3,
+        "current_rows": [
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "raw_totals": [
+          2,
+          2,
+          2,
+          0
+        ],
+        "bounds": [
+          0,
+          2
+        ],
+        "certified": true,
+        "permission_allowed": true,
+        "judgment": "CERTIFIED",
+        "closed": false
+      }
+    ]
+  },
+  "generated_record_proof": "import CoffeeBenchAssurance\n\nnamespace CoffeeBenchAssurance.Recorded\n/- Generated from the two pinned original JSON receipts, never from worker code. -/\ntheorem native_fields_match :\n  nativeShipment.orderedKg = 10 ∧\n  nativeShipment.deliveredKg = 7 ∧\n  nativeShipment.priceCentsPerKg = 800 ∧\n  nativeShipment.paidCents = 5600 ∧\n  nativeShipment.initialCashCents = 10000 ∧\n  nativeShipment.observedCashCents = 4400 ∧\n  remainingKg nativeShipment = 3 := by decide\n\ntheorem replay_0_matches :\n  ResponsibilityOS.Handoff.Example.currentRows 3 = [(2, 0, 2), (3, 0, 0)] ∧\n  ResponsibilityOS.Handoff.rawTotals ResponsibilityOS.Handoff.Example.leftRows\n    (ResponsibilityOS.Handoff.Example.rightRows 3) [0, 1, 2, 3] (activeMasks false) = [2, 0] ∧\n  upper 3 [0, 1, 2, 3] false = some 2 ∧\n  numericalVerdict 3 [0, 1, 2, 3] false 3 = some true ∧\n  permission 3 [0, 1, 2, 3] false 3 true true = true ∧\n  remainingKg nativeShipment = 3 := by decide\n\ntheorem replay_1_matches :\n  ResponsibilityOS.Handoff.Example.currentRows 3 = [(2, 0, 2), (3, 0, 0)] ∧\n  ResponsibilityOS.Handoff.rawTotals ResponsibilityOS.Handoff.Example.leftRows\n    (ResponsibilityOS.Handoff.Example.rightRows 3) [0, 1, 2, 3] (activeMasks true) = [0, 4, 2, 0] ∧\n  upper 3 [0, 1, 2, 3] true = some 4 ∧\n  numericalVerdict 3 [0, 1, 2, 3] true 3 = some false ∧\n  permission 3 [0, 1, 2, 3] true 3 true true = false ∧\n  remainingKg nativeShipment = 3 := by decide\n\ntheorem replay_2_matches :\n  ResponsibilityOS.Handoff.Example.currentRows 1 = [(2, 0, 2), (3, 0, 0)] ∧\n  ResponsibilityOS.Handoff.rawTotals ResponsibilityOS.Handoff.Example.leftRows\n    (ResponsibilityOS.Handoff.Example.rightRows 1) [0, 1, 2, 3] (activeMasks false) = [2, 0] ∧\n  upper 1 [0, 1, 2, 3] false = some 2 ∧\n  numericalVerdict 1 [0, 1, 2, 3] false 3 = some true ∧\n  permission 1 [0, 1, 2, 3] false 3 true true = true ∧\n  remainingKg nativeShipment = 3 := by decide\n\ntheorem replay_3_matches :\n  ResponsibilityOS.Handoff.Example.currentRows 1 = [(2, 0, 2), (3, 0, 0)] ∧\n  ResponsibilityOS.Handoff.rawTotals ResponsibilityOS.Handoff.Example.leftRows\n    (ResponsibilityOS.Handoff.Example.rightRows 1) [0, 1, 2, 3] (activeMasks true) = [2, 2, 2, 0] ∧\n  upper 1 [0, 1, 2, 3] true = some 2 ∧\n  numericalVerdict 1 [0, 1, 2, 3] true 3 = some true ∧\n  permission 1 [0, 1, 2, 3] true 3 true true = true ∧\n  remainingKg nativeShipment = 3 := by decide\n\nend CoffeeBenchAssurance.Recorded\n",
+  "axiom_audit_stdout": "BRIDGE_AXIOM_AUDIT: 56 theorems; 126 safe declarations.\n",
+  "negative_claim_checks": [
+    {
+      "name": "empty_is_not_certified",
+      "status": "REJECTED_AS_REQUIRED",
+      "exit_code": 1,
+      "diagnostic": "Negative0.lean:3:106: error: tactic 'decide' proved that the proposition\n  ResponsibilityOS.Handoff.upperVerdict 3 (ResponsibilityOS.Handoff.maximum []) = some true\nis false\n"
+    },
+    {
+      "name": "current_rows_cannot_hide_withdrawal_difference",
+      "status": "REJECTED_AS_REQUIRED",
+      "exit_code": 1,
+      "diagnostic": "Negative1.lean:3:154: error: tactic 'decide' proved that the proposition\n  permission 3 ResponsibilityOS.Handoff.Example.keys true 3 true true =\n    permission 1 ResponsibilityOS.Handoff.Example.keys true 3 true true\nis false\n"
+    },
+    {
+      "name": "revoked_recipient_not_allowed",
+      "status": "REJECTED_AS_REQUIRED",
+      "exit_code": 1,
+      "diagnostic": "Negative2.lean:3:92: error: tactic 'decide' proved that the proposition\n  permission 1 ResponsibilityOS.Handoff.Example.keys true 3 true false = true\nis false\n"
+    },
+    {
+      "name": "payment_cannot_erase_three_kg",
+      "status": "REJECTED_AS_REQUIRED",
+      "exit_code": 1,
+      "diagnostic": "Negative3.lean:3:47: error: tactic 'decide' proved that the proposition\n  remainingKg nativeShipment = 0\nis false\n"
+    },
+    {
+      "name": "permission_does_not_confirm_effect",
+      "status": "REJECTED_AS_REQUIRED",
+      "exit_code": 1,
+      "diagnostic": "Negative4.lean:3:137: error: unsolved goals\n⊢ False\n"
+    },
+    {
+      "name": "incorrect_native_payment_rejected",
+      "status": "REJECTED_AS_REQUIRED",
+      "exit_code": 1,
+      "diagnostic": "Negative5.lean:3:48: error: tactic 'decide' proved that the proposition\n  nativeShipment.paidCents = 5700\nis false\n"
+    }
+  ],
+  "scope": "Retrospective domain-contract proof and record projection; not Python refinement, an experiment asset, real-world authentication, or measured economic superiority.",
+  "limitations": [
+    "The shipment ledger maps positive undelivered quantity to an unresolved original-order duty in this trace; a valid cancellation, waiver or settlement is outside this small mapping.",
+    "Boolean permission means allowed versus not established as allowed. The independent JSON projection checks the four recorded three-valued judgments; Lean checks the raw totals, upper bounds and permission predicates.",
+    "The current-row impossibility is conditional on discarding provenance. A strong conventional provenance recipient is allowed and succeeds.",
+    "The break-even theorem is symbolic. Synthetic cost recipes and equality of shared-capability optima are not measured monetary savings.",
+    "The new bridge does not prove the circular-trade algorithm, source authenticity or a whole-program refinement.",
+    "Generated objects and verbose fresh-build logs are recreated by the command; they are not required as new release files."
+  ],
+  "new_model_calls": 0
+}
