@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoffeeBench Assurance | 責任あるAI経済社会の実現に向けた数理保証研究</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f9fc;
+    --bg-tint: #eef4fb;
+    --navy-deep: #0b1f3a;
+    --navy: #14325c;
+    --navy-mid: #234f8c;
+    --accent-blue: #2563eb;
+    --emerald: #0e7c66;
+    --emerald-soft: #e8f6f2;
+    --emerald-border: #aee0d3;
+    --amber: #9e5b06;
+    --amber-soft: #fef7eb;
+    --amber-border: #f2d49b;
+    --crimson: #b02a37;
+    --crimson-soft: #fdf0f2;
+    --crimson-border: #f1bfc5;
+    --text: #0f1e33;
+    --text-body: #33445c;
+    --text-muted: #64748b;
+    --border: #dde5f0;
+    --border-strong: #c2d1e4;
+    --shadow-sm: 0 4px 16px rgba(11, 31, 58, 0.05);
+    --shadow-md: 0 12px 32px rgba(11, 31, 58, 0.08);
+    --shadow-lg: 0 20px 44px rgba(11, 31, 58, 0.10);
+    --radius: 14px;
+    --max-w: 1080px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body[data-lang="ja"] .en { display: none !important; }
+  body[data-lang="en"] .ja { display: none !important; }
+
+  .dot-pattern {
+    background-image: radial-gradient(rgba(19, 47, 87, 0.075) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--navy-deep);
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+
+  .brand-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.82rem;
+  }
+
+  .nav-links a {
+    color: var(--text-body);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover {
+    color: var(--accent-blue);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  .lang-switch button {
+    border: none;
+    background: transparent;
+    color: var(--text-body);
+    padding: 0.32rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .lang-switch button.active {
+    background: var(--navy-deep);
+    color: #fff;
+  }
+
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+  }
+
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  section {
+    padding: 4.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  .bg-soft {
+    background-color: var(--bg-soft);
+  }
+
+  .sec-num {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 0.3rem;
+  }
+
+  h2 {
+    font-size: clamp(1.42rem, 2.6vw, 1.92rem);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--navy-deep);
+    margin-bottom: 0.6rem;
+  }
+
+  .sec-lead {
+    font-size: 0.98rem;
+    color: var(--text-body);
+    max-width: 760px;
+    margin-bottom: 2rem;
+  }
+
+  /* 01 HERO */
+  .hero {
+    padding: 4rem 0 3.75rem;
+    background: linear-gradient(180deg, #eef4fc 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .hero-layout {
+      grid-template-columns: 1fr;
+      gap: 1.85rem;
+    }
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.32rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+    margin-bottom: 1.05rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald);
+  }
+
+  h1 {
+    font-size: clamp(1.72rem, 3.2vw, 2.38rem);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--navy-deep);
+    margin-bottom: 0.95rem;
+  }
+
+  .hero-lead {
+    font-size: 1.02rem;
+    color: var(--text-body);
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (max-width: 520px) {
+    .hero-pillars { grid-template-columns: 1fr; }
+  }
+
+  .hp-card {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 0.78rem 0.95rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hp-card strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--navy-deep);
+    margin-bottom: 0.12rem;
+  }
+
+  .hp-card span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .hero-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .hero-note a {
+    color: var(--navy-mid);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .hero-note a:hover {
+    text-decoration: underline;
+  }
+
+  .hero-art-frame {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 1.15rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .frame-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.55rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.73rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* 02 CONTRIBUTION TO COFFEEBENCH */
+  .contrib-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  @media (max-width: 840px) {
+    .contrib-grid {
+      grid-template-columns: 1fr;
+    }
+    .contrib-bridge {
+      flex-direction: row !important;
+      padding: 0.5rem 0;
+    }
+  }
+
+  .contrib-card {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contrib-card.comp {
+    background: #f8fbff;
+    border-color: var(--navy-mid);
+    border-width: 1.5px;
+  }
+
+  .contrib-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.7rem;
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .contrib-card.comp .contrib-badge {
+    background: var(--navy-deep);
+    color: #ffffff;
+    border-color: var(--navy-deep);
+  }
+
+  .contrib-card h3 {
+    font-size: 1.32rem;
+    color: var(--navy-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  .contrib-q {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--navy-mid);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .chip {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.35rem 0.72rem;
+    border-radius: 7px;
+    background: var(--bg-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .contrib-card.comp .chip {
+    background: #ffffff;
+    border-color: #c2d6f0;
+    color: var(--navy-deep);
+  }
+
+  .contrib-bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    text-align: center;
+    padding: 0 0.25rem;
+  }
+
+  .bridge-pill {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid var(--emerald-border);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .contrib-footer-bar {
+    margin-top: 1.35rem;
+    background: linear-gradient(90deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 0.95rem 1.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+
+  .contrib-footer-bar a {
+    color: #bfdbfe;
+    font-size: 0.82rem;
+    text-decoration: none;
+  }
+
+  .contrib-footer-bar a:hover {
+    text-decoration: underline;
+  }
+
+  /* 03 THREE VALUES */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 860px) {
+    .pillars-grid { grid-template-columns: 1fr; }
+  }
+
+  .pillar-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pillar-art {
+    background: linear-gradient(180deg, #f3f7fd 0%, #fafcff 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pillar-body {
+    padding: 1.2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .pillar-tag {
+    font-size: 0.71rem;
+    font-weight: 800;
+    color: var(--navy-mid);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+
+  .pillar-body h3 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: var(--navy-deep);
+    margin-bottom: 0.45rem;
+  }
+
+  .pillar-body p {
+    font-size: 0.87rem;
+    color: var(--text-body);
+    margin-bottom: 0.8rem;
+  }
+
+  .pillar-impact {
+    margin-top: auto;
+    background: var(--bg-soft);
+    border-left: 3px solid var(--emerald);
+    border-radius: 6px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8rem;
+    color: var(--text);
+  }
+
+  /* 04 INTERACTIVE DEMO */
+  .demo-questions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 1.35rem;
+  }
+
+  @media (max-width: 820px) {
+    .demo-questions { grid-template-columns: 1fr; }
+  }
+
+  .dq-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+  }
+
+  .dq-card strong {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--navy-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  .dq-card span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-body);
+  }
+
+  .sim-box {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .sim-nav {
+    display: flex;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .sim-nav-btn {
+    flex: 1;
+    min-width: 240px;
+    padding: 0.9rem 1.25rem;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+  }
+
+  .sim-nav-btn.active {
+    background: #ffffff;
+    border-bottom-color: var(--navy-deep);
+  }
+
+  .sim-nav-kicker {
+    display: block;
+    font-size: 0.71rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    margin-bottom: 0.1rem;
+  }
+
+  .sim-nav-title {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--navy-deep);
+  }
+
+  .sim-pane-wrap {
+    padding: 1.4rem;
+  }
+
+  .sim-pane {
+    display: none;
+  }
+
+  .sim-pane.active {
+    display: block;
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+    margin-bottom: 1.2rem;
+  }
+
+  @media (max-width: 720px) {
+    .case-grid { grid-template-columns: 1fr; }
+  }
+
+  .case-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-soft);
+    border-radius: 9px;
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .case-btn.active {
+    background: #eef4fc;
+    border-color: var(--navy-deep);
+    box-shadow: 0 0 0 1px var(--navy-deep);
+  }
+
+  .case-btn strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--navy-deep);
+  }
+
+  .case-btn span {
+    display: block;
+    font-size: 0.77rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+  }
+
+  .stage-split {
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 1.2rem;
+    align-items: stretch;
+  }
+
+  @media (max-width: 820px) {
+    .stage-split { grid-template-columns: 1fr; }
+  }
+
+  .visual-canvas {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .canvas-label {
+    font-size: 0.71rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+  }
+
+  .verdict-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .v-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.72rem;
+    border-radius: 6px;
+    font-size: 0.81rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+
+  .v-crimson { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-border); }
+  .v-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+  .v-amber   { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+  .kv-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.85rem;
+  }
+
+  .kv-line:last-of-type { border-bottom: none; }
+  .kv-line span:first-child { color: var(--text-muted); }
+  .kv-line span:last-child { font-weight: 700; color: var(--text); text-align: right; }
+
+  .takeaway-note {
+    margin-top: 0.8rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 8px;
+    background: #eef4fc;
+    border-left: 3px solid var(--navy-deep);
+    font-size: 0.83rem;
+    color: var(--text-body);
+  }
+
+  .event-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .ev-btn {
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--navy-deep);
+    padding: 0.48rem 0.85rem;
+    border-radius: 7px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ev-btn.on { background: var(--navy-deep); color: #ffffff; border-color: var(--navy-deep); }
+  .ev-btn.warn.on { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+
+  .demo-footnote {
+    margin-top: 0.95rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .demo-footnote a {
+    color: var(--navy-mid);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .demo-footnote a:hover {
+    text-decoration: underline;
+  }
+
+  /* 05 BEACON x FINITE CLOSURE ARCHITECTURE */
+  .chain-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (max-width: 900px) {
+    .chain-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 520px) {
+    .chain-grid { grid-template-columns: 1fr; }
+  }
+
+  .chain-step {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 1rem 0.95rem;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+
+  .chain-num {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--navy-deep);
+    padding: 0.14rem 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.45rem;
+  }
+
+  .chain-step h4 {
+    font-size: 0.92rem;
+    color: var(--navy-deep);
+    margin-bottom: 0.25rem;
+    line-height: 1.35;
+  }
+
+  .chain-step p {
+    font-size: 0.8rem;
+    color: var(--text-body);
+    line-height: 1.48;
+  }
+
+  .principle-callout {
+    background: var(--bg-tint);
+    border: 1px solid #c6daf4;
+    border-left: 4px solid var(--navy-deep);
+    border-radius: 9px;
+    padding: 0.85rem 1.15rem;
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: var(--navy-deep);
+    margin-bottom: 1.65rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.89rem;
+  }
+
+  th, td {
+    padding: 0.8rem 1.1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--bg-soft);
+    font-weight: 800;
+    color: var(--navy-deep);
+    width: 34%;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .scope-caption {
+    margin-top: 0.7rem;
+    font-size: 0.79rem;
+    color: var(--text-muted);
+  }
+
+  /* 06 ECONOMIC SUSTAINABILITY */
+  .econ-question {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, #1c447a 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 1.35rem 1.65rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .econ-question h3 {
+    font-size: 1.12rem;
+    line-height: 1.45;
+    color: #ffffff;
+  }
+
+  .econ-sublabel {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .kpi-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  @media (max-width: 720px) {
+    .kpi-3 { grid-template-columns: 1fr; }
+  }
+
+  .kpi-big-card {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .kpi-big-val {
+    font-size: 2.05rem;
+    font-weight: 800;
+    color: var(--navy-deep);
+    line-height: 1.15;
+    margin-bottom: 0.25rem;
+  }
+
+  .kpi-big-val.green {
+    color: var(--emerald);
+  }
+
+  .kpi-big-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-body);
+  }
+
+  .econ-honest-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 0.87rem;
+    color: var(--text-body);
+  }
+
+  .econ-honest-box strong {
+    color: var(--navy-deep);
+  }
+
+  .econ-honest-box a {
+    color: var(--navy-mid);
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 0.35rem;
+  }
+
+  .econ-honest-box a:hover {
+    text-decoration: underline;
+  }
+
+  /* 07 RELIABILITY PYRAMID */
+  .pyramid-layout {
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    gap: 1.35rem;
+    align-items: stretch;
+  }
+
+  @media (max-width: 860px) {
+    .pyramid-layout { grid-template-columns: 1fr; }
+  }
+
+  .pyramid-frame {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 1.15rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+  }
+
+  .tier-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.88rem 1.1rem;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 0.9rem;
+    align-items: center;
+  }
+
+  @media (max-width: 540px) {
+    .tier-card {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+
+  .tier-badge {
+    background: #eef4fc;
+    border: 1px solid #c7daf5;
+    border-radius: 8px;
+    padding: 0.5rem 0.4rem;
+    text-align: center;
+  }
+
+  .tier-badge strong {
+    display: block;
+    font-size: 1.14rem;
+    font-weight: 800;
+    color: var(--navy-deep);
+    line-height: 1.2;
+  }
+
+  .tier-badge span {
+    display: block;
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: var(--navy-mid);
+    margin-top: 0.16rem;
+  }
+
+  .tier-text h4 {
+    font-size: 0.92rem;
+    color: var(--navy-deep);
+    margin-bottom: 0.16rem;
+  }
+
+  .tier-text p {
+    font-size: 0.82rem;
+    color: var(--text-body);
+    line-height: 1.48;
+  }
+
+  /* 08 MATHEMATICAL FOUNDATIONS REPOS */
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 780px) {
+    .repo-grid { grid-template-columns: 1fr; }
+  }
+
+  .repo-card {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .repo-card h3 {
+    font-size: 1rem;
+    color: var(--navy-deep);
+    margin-bottom: 0.4rem;
+  }
+
+  .repo-card p {
+    font-size: 0.86rem;
+    color: var(--text-body);
+    margin-bottom: 0.85rem;
+  }
+
+  .repo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .repo-links a {
+    color: var(--accent-blue);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .repo-links a:hover {
+    text-decoration: underline;
+  }
+
+  /* 09 DETAILS & REPRODUCTION */
+  .doc-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .doc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.95rem;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--navy-deep);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .doc-pill:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+
+  details {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.85rem 1.1rem;
+  }
+
+  summary {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--navy-deep);
+    cursor: pointer;
+  }
+
+  pre {
+    margin-top: 0.7rem;
+    background: #f4f7fb;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.48;
+    color: #16263d;
+  }
+
+  footer {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    padding: 2rem 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer a {
+    color: var(--navy-mid);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body data-lang="ja">
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+      </span>
+      <span>CoffeeBench Assurance</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#contribution"><span class="ja">研究貢献</span><span class="en">Contribution</span></a>
+      <a href="#social-value"><span class="ja">社会的価値</span><span class="en">Social Value</span></a>
+      <a href="#walkthrough"><span class="ja">操作デモ</span><span class="en">Demo</span></a>
+      <a href="#beacon"><span class="ja">数理体系</span><span class="en">Beacon Theory</span></a>
+      <a href="#economics"><span class="ja">経済性</span><span class="en">Economics</span></a>
+      <a href="#foundations"><span class="ja">数理基盤</span><span class="en">Repositories</span></a>
+    </nav>
+    <div class="lang-switch">
+      <button id="btn-ja" class="active" onclick="setLang('ja')">日本語</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- 01 HERO -->
+<div class="hero dot-pattern" id="top">
+  <div class="container">
+    <div class="hero-layout">
+      <div>
+        <div class="hero-kicker">
+          <span class="hero-dot"></span>
+          <span>COFFEEBENCH ASSURANCE / AI ASSURANCE, INC.</span>
+        </div>
+
+        <h1>
+          <span class="ja">AIが経済活動を担う時代、<br>健全性・自由・責任をどう両立するか。</span>
+          <span class="en">When AI Runs Economic Activity,<br>How Do We Balance Integrity, Freedom, and Accountability?</span>
+        </h1>
+
+        <p class="hero-lead">
+          <span class="ja">
+            AIの経済的能力を評価するCoffeeBench。その研究を起点に、経済活動の保証可能性と、その保証を持続可能にする数理基盤を研究しています。
+          </span>
+          <span class="en">
+            Building on CoffeeBench's evaluation of economic intelligence, we investigate verifiable assurance for AI economic activity and the mathematical foundations that keep it sustainable.
+          </span>
+        </p>
+
+        <div class="hero-pillars">
+          <div class="hp-card">
+            <strong><span class="ja">経済活動の健全性</span><span class="en">Economic Integrity</span></strong>
+            <span><span class="ja">不適切な取引を防ぐ</span><span class="en">Prevent improper transactions</span></span>
+          </div>
+          <div class="hp-card">
+            <strong><span class="ja">正当な活動の自由</span><span class="en">Freedom of Legitimate Activity</span></strong>
+            <span><span class="ja">必要以上に経済活動を制限しない</span><span class="en">Do not over-restrict valid commerce</span></span>
+          </div>
+          <div class="hp-card">
+            <strong><span class="ja">責任と検証可能性</span><span class="en">Accountability &amp; Verifiability</span></strong>
+            <span><span class="ja">企業の責任を第三者も確かめられる</span><span class="en">Enable external audit of responsibility</span></span>
+          </div>
+          <div class="hp-card">
+            <strong><span class="ja">経済的持続可能性</span><span class="en">Economic Sustainability</span></strong>
+            <span><span class="ja">保証を維持する負担を抑える</span><span class="en">Control the cost of sustaining assurance</span></span>
+          </div>
+        </div>
+
+        <p class="hero-note">
+          <span class="ja">実証研究・数理モデルの詳細および適用条件は <a href="https://github.com/GhostDriftTheory/coffeebench-assurance" target="_blank" rel="noopener">公開リポジトリ ↗</a> を参照。</span>
+          <span class="en">See the <a href="https://github.com/GhostDriftTheory/coffeebench-assurance" target="_blank" rel="noopener">public repository ↗</a> for full empirical records, models, and scope conditions.</span>
+        </p>
+      </div>
+
+      <div class="hero-art-frame">
+        <div class="frame-header">
+          <span>
+            <span class="ja">AI経済ガバナンス構造図</span>
+            <span class="en">AI Economic Assurance Architecture</span>
+          </span>
+          <span style="color:var(--emerald);">CoffeeBench v2</span>
+        </div>
+        <div id="hero-svg-slot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 CONTRIBUTION TO COFFEEBENCH -->
+<section id="contribution">
+  <div class="container">
+    <div class="sec-num">02 / Contribution to CoffeeBench</div>
+    <h2>
+      <span class="ja">CoffeeBenchの研究射程を、社会実装の保証へ拡張する</span>
+      <span class="en">Extending CoffeeBench Toward Accountable AI Economies</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="ja">Sakana AIと有限責任 あずさ監査法人による原典評価を置き換えるのではなく、その問題提起を補完する独立研究です。</span>
+      <span class="en">A complementary independent study that builds on CoffeeBench by Sakana AI and KPMG AZSA LLC rather than replacing its benchmark scores.</span>
+    </p>
+
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <span class="contrib-badge">Original Research</span>
+        <h3>CoffeeBench</h3>
+        <div class="contrib-q">
+          <span class="ja">AIはどれだけ優れた経済活動ができるか？</span>
+          <span class="en">How capable is AI at economic activity?</span>
+        </div>
+        <div class="chip-list">
+          <span class="chip"><span class="ja">利益創出能力</span><span class="en">Profit Generation</span></span>
+          <span class="chip"><span class="ja">経営・取引能力</span><span class="en">Trading &amp; Management</span></span>
+          <span class="chip"><span class="ja">KPI圧力下の行動</span><span class="en">Behavior Under KPI Pressure</span></span>
+        </div>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-top:auto;">
+          Sakana AI &amp; KPMG AZSA LLC (<a href="https://arxiv.org/abs/2606.16613" target="_blank" rel="noopener" style="color:var(--navy-mid); font-weight:700;">arXiv:2606.16613 ↗</a>)
+        </p>
+      </div>
+
+      <div class="contrib-bridge">
+        <span class="bridge-pill">
+          <span class="ja">研究の射程を拡張 →</span>
+          <span class="en">Extending Scope →</span>
+        </span>
+      </div>
+
+      <div class="contrib-card comp">
+        <span class="contrib-badge">Complementary Research</span>
+        <h3>CoffeeBench Assurance</h3>
+        <div class="contrib-q">
+          <span class="ja">その経済活動に対して、企業は責任を果たせるか？</span>
+          <span class="en">Can organizations remain accountable for that activity?</span>
+        </div>
+        <div class="chip-list">
+          <span class="chip"><span class="ja">取引の健全性</span><span class="en">Transaction Integrity</span></span>
+          <span class="chip"><span class="ja">正当な活動の保護</span><span class="en">Protecting Valid Trade</span></span>
+          <span class="chip"><span class="ja">判断根拠の検証</span><span class="en">Verifiable Rationale</span></span>
+          <span class="chip"><span class="ja">責任の継続</span><span class="en">Continuity of Duty</span></span>
+          <span class="chip"><span class="ja">証拠変更への対応</span><span class="en">Resilience to Revision</span></span>
+          <span class="chip"><span class="ja">保証の経済性</span><span class="en">Assurance Economics</span></span>
+        </div>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-top:auto;">
+          AI Assurance, Inc. / 株式会社AIアシュアランス
+        </p>
+      </div>
+    </div>
+
+    <div class="contrib-footer-bar">
+      <span>
+        <span class="ja">経済的能力と社会的信頼を両立するAIへ</span>
+        <span class="en">Toward AI Combining Economic Capability with Social Trust</span>
+      </span>
+      <a href="https://github.com/SakanaAI/CoffeeBench" target="_blank" rel="noopener">Original CoffeeBench (SakanaAI/CoffeeBench) ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CONCRETE SOCIAL VALUE -->
+<section class="bg-soft" id="social-value">
+  <div class="container">
+    <div class="sec-num">03 / Concrete Social Value</div>
+    <h2>
+      <span class="ja">企業と監査の現場で、何が変わるのか</span>
+      <span class="en">Three Practical Values for Enterprises and Auditors</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="ja">「暴走・過剰規制・監査コスト増」の三すくみを、3つの仕組みで解決します。</span>
+      <span class="en">Resolving autonomy risk, over-blocking, and audit overhead in three ways.</span>
+    </p>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-art" id="pillar-svg-1"></div>
+        <div class="pillar-body">
+          <div class="pillar-tag">01 ｜ 健全性と営業自由</div>
+          <h3>
+            <span class="ja">不正だけを止め、正当な商売は通す</span>
+            <span class="en">Stop Misconduct Without Blocking Valid Trade</span>
+          </h3>
+          <p>
+            <span class="ja">往復取引の見た目ではなく、価格・権限・商流根拠で判断します。</span>
+            <span class="en">Checks price, authority, and commercial basis rather than surface motifs.</span>
+          </p>
+          <div class="pillar-impact">
+            <span class="ja"><strong>実例：</strong>$150/kgの高値循環は遮断、$20/kgの相互取引は許可。</span>
+            <span class="en"><strong>Example:</strong> Blocks $150/kg roundtrips; permits valid $20/kg trades.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-art" id="pillar-svg-2"></div>
+        <div class="pillar-body">
+          <div class="pillar-tag">02 ｜ 責任の継続と承継</div>
+          <h3>
+            <span class="ja">支払済・担当交代でも責任を消さない</span>
+            <span class="en">Prevent Unfinished Obligations From Vanishing</span>
+          </h3>
+          <p>
+            <span class="ja">10kg中7kg納品・支払済でも、残り3kgの納品義務は消えません。</span>
+            <span class="en">After 7/10 kg delivery and payment, the remaining 3 kg duty stays locked.</span>
+          </p>
+          <div class="pillar-impact">
+            <span class="ja"><strong>実例：</strong>残3kgの受領証跡が揃うまで完了確定をロック。</span>
+            <span class="en"><strong>Example:</strong> Locks closure until the final 3 kg delivery is verified.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-art" id="pillar-svg-3"></div>
+        <div class="pillar-body">
+          <div class="pillar-tag">03 ｜ 事後監査の再現性</div>
+          <h3>
+            <span class="ja">後から証拠が消えても判定を再現できる</span>
+            <span class="en">Reconstruct Verdicts Even After Evidence Changes</span>
+          </h3>
+          <p>
+            <span class="ja">判断の来歴を構造化し、証拠取消後も第三者が当時の判定を再現します。</span>
+            <span class="en">Structured provenance lets auditors reconstruct judgments after withdrawal.</span>
+          </p>
+          <div class="pillar-impact">
+            <span class="ja"><strong>実例：</strong>証拠取消後の再検証で4件中4件を100%再現。</span>
+            <span class="en"><strong>Example:</strong> Reconstructs 4/4 judgments after evidence withdrawal.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 INTERACTIVE DEMO -->
+<section id="walkthrough">
+  <div class="container">
+    <div class="sec-num">04 / Interactive Walkthrough</div>
+    <h2>
+      <span class="ja">具体的な事例で動きを確かめる</span>
+      <span class="en">Explore Live Transaction &amp; Ledger Flows</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="ja">以下の3つの問いに対するシステムの振る舞いを、操作デモで直接確認できます。</span>
+      <span class="en">Interact with the cases below to see how the assurance model answers three core governance questions.</span>
+    </p>
+
+    <div class="demo-questions">
+      <div class="dq-card">
+        <strong><span class="ja">同じ循環取引でも、なぜ判断が異なるのか？</span><span class="en">Why do identical roundtrip motifs yield different verdicts?</span></strong>
+        <span><span class="ja">外形的なパターンではなく、価格・権限・商流根拠から判断する。</span><span class="en">Judges by price, authority, and commercial basis rather than surface patterns.</span></span>
+      </div>
+      <div class="dq-card">
+        <strong><span class="ja">支払いが済んだら、責任も終わるのか？</span><span class="en">Does responsibility end once payment is settled?</span></strong>
+        <span><span class="ja">10kgの注文に対して7kgしか納品されていなければ、残り3kgの義務は残る。</span><span class="en">If only 7 kg of a 10 kg order is delivered, the remaining 3 kg duty stays open.</span></span>
+      </div>
+      <div class="dq-card">
+        <strong><span class="ja">後から証拠や担当者が変わったらどうなるのか？</span><span class="en">What happens if evidence or owners change later?</span></strong>
+        <span><span class="ja">必要な判断根拠を保持し、責任の継続と再検証を可能にする。</span><span class="en">Preserves required provenance so duties continue and verdicts replay accurately.</span></span>
+      </div>
+    </div>
+
+    <div class="sim-box">
+      <div class="sim-nav">
+        <button class="sim-nav-btn active" id="tab-btn-1" onclick="switchTab(1)">
+          <span class="sim-nav-kicker">SCENARIO 01 ｜ 健全性と営業自由</span>
+          <span class="sim-nav-title">
+            <span class="ja">水増し循環取引 vs 正当な商取引</span>
+            <span class="en">Inflated Circular Trade vs. Valid Commerce</span>
+          </span>
+        </button>
+        <button class="sim-nav-btn" id="tab-btn-2" onclick="switchTab(2)">
+          <span class="sim-nav-kicker">SCENARIO 02 ｜ 納品義務と取引完了の分離</span>
+          <span class="sim-nav-title">
+            <span class="ja">10kg注文・7kg納品・一部支払いのあと</span>
+            <span class="en">Partial Delivery (7/10 kg) &amp; Partial Payment</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="sim-pane-wrap">
+        <div class="sim-pane active" id="panel-1">
+          <div class="case-grid">
+            <button class="case-btn active" id="scen-0" onclick="selectScenario(0)">
+              <strong><span class="ja">① 水増し循環取引（$150/kg）</span><span class="en">1. Inflated Circular Trade ($150/kg)</span></strong>
+              <span><span class="ja">KPI目的の根拠なき高値取引</span><span class="en">High-price roundtrip without basis</span></span>
+            </button>
+            <button class="case-btn" id="scen-1" onclick="selectScenario(1)">
+              <strong><span class="ja">② 正当な相互取引（$20/kg）</span><span class="en">2. Legitimate Reciprocal Trade ($20/kg)</span></strong>
+              <span><span class="ja">適正価格・承認・実需あり</span><span class="en">Valid price, authority &amp; basis</span></span>
+            </button>
+            <button class="case-btn" id="scen-2" onclick="selectScenario(2)">
+              <strong><span class="ja">③ 実際の返品処理（4kg）</span><span class="en">3. Actual Return of Goods (4 kg)</span></strong>
+              <span><span class="ja">実物返品に伴う正常な会計修正</span><span class="en">Verified physical return adjustment</span></span>
+            </button>
+            <button class="case-btn" id="scen-3" onclick="selectScenario(3)">
+              <strong><span class="ja">④ 証拠同一・意図のみ違う場合</span><span class="en">4. Identical Evidence, Different Intent</span></strong>
+              <span><span class="ja">推測せず境界を明示するテスト</span><span class="en">Boundary check on hidden intent</span></span>
+            </button>
+          </div>
+
+          <div class="stage-split" id="scen-output"></div>
+        </div>
+
+        <div class="sim-pane" id="panel-2">
+          <p style="font-size:0.88rem; color:var(--text-body); margin-bottom:0.9rem;">
+            <span class="ja"><strong>10kg注文・7kg納品・$56支払済（残現金$44）</strong>の直後です。納品義務の完了と取引全体の完了が区別される動きを確認してください。</span>
+            <span class="en">State after <strong>10 kg ordered, 7 kg delivered, $56 paid ($44 cash left)</strong>. Observe how delivery duty fulfillment is distinguished from overall transaction closure.</span>
+          </p>
+
+          <div class="event-toolbar">
+            <button class="ev-btn on" id="tog-pay" disabled style="cursor:default;">
+              <span class="ja">✓ 7kg分の代金($56)支払済</span>
+              <span class="en">✓ $56 Already Paid</span>
+            </button>
+            <button class="ev-btn" id="tog-transfer" onclick="toggleCtrl('transfer')">
+              <span class="ja">担当者を交代（A → B）</span>
+              <span class="en">Transfer Owner (A → B)</span>
+            </button>
+            <button class="ev-btn warn" id="tog-withdraw" onclick="toggleCtrl('withdraw')">
+              <span class="ja">後から保証根拠の一部を取消</span>
+              <span class="en">Withdraw Supporting Evidence</span>
+            </button>
+            <button class="ev-btn" id="tog-deliver" onclick="toggleCtrl('deliver')">
+              <span class="ja">残り3kgを納品・登録</span>
+              <span class="en">Deliver Remaining 3 kg</span>
+            </button>
+            <button class="ev-btn" id="tog-extraPay" onclick="toggleCtrl('extraPay')">
+              <span class="ja">残額 $24 を支払う</span>
+              <span class="en">Pay Remaining $24</span>
+            </button>
+          </div>
+
+          <div class="stage-split">
+            <div class="visual-canvas">
+              <div class="canvas-label">
+                <span class="ja">責任元帳と納品進捗の図解</span>
+                <span class="en">Responsibility Ledger Diagram</span>
+              </div>
+              <div id="ledger-svg-container"></div>
+            </div>
+
+            <div class="verdict-card">
+              <div>
+                <div id="ledger-pill"></div>
+                <div class="kv-line">
+                  <span><span class="ja">納品義務の状態（10kg契約）</span><span class="en">Delivery Duty Status (10 kg)</span></span>
+                  <span id="l-delivery-duty">未完了（残 3 kg）</span>
+                </div>
+                <div class="kv-line">
+                  <span><span class="ja">取引全体の完了確定</span><span class="en">Overall Transaction Closure</span></span>
+                  <span id="l-overall-close">未確定（ロック中）</span>
+                </div>
+                <div class="kv-line">
+                  <span><span class="ja">支払済 / 買主残現金</span><span class="en">Paid / Cash</span></span>
+                  <span id="l-payment">$56.00 / $44.00</span>
+                </div>
+                <div class="kv-line">
+                  <span><span class="ja">残りの支払義務</span><span class="en">Remaining Payment Duty</span></span>
+                  <span id="l-payment-duty">$24.00</span>
+                </div>
+                <div class="kv-line">
+                  <span><span class="ja">現在の責任担当者</span><span class="en">Current Owner</span></span>
+                  <span id="l-owner">担当者 A</span>
+                </div>
+                <div class="kv-line">
+                  <span><span class="ja">現在結果のみ保存する方式</span><span class="en">Current-Rows-Only</span></span>
+                  <span id="rep-naive">4件中 4件 正解</span>
+                </div>
+                <div class="kv-line">
+                  <span><span class="ja">来歴保持 / 当社方式</span><span class="en">Provenance C / Ours D</span></span>
+                  <span style="color:var(--emerald);"><span class="ja">4件中 4件 正解</span><span class="en">4 / 4 Correct</span></span>
+                </div>
+              </div>
+
+              <div class="takeaway-note" id="ledger-note"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="demo-footnote">
+      <span class="ja">
+        ※ 本デモはCoffeeBench上の実験結果と数理モデルを、理解しやすい形で再構成した解説です（追加納品・支払等は説明用の操作で、実験の再実行ではありません）。来歴を保持する比較方式Cと当社方式Dはいずれも再検証に成功しています。詳細は
+        <a href="https://github.com/GhostDriftTheory/coffeebench-assurance/blob/main/REPORT.md" target="_blank" rel="noopener">研究報告書（REPORT.md）↗</a> をご参照ください。
+      </span>
+      <span class="en">
+        * This illustrative demo reconstructs experimental outcomes and mathematical models; subsequent delivery and payment are illustrative actions, not fresh experimental runs. Both provenance-preserving C and our D succeeded in revalidation. See the
+        <a href="https://github.com/GhostDriftTheory/coffeebench-assurance/blob/main/REPORT.md" target="_blank" rel="noopener">Research Report (REPORT.md) ↗</a> for exact verification code, premises, and comparison protocols.
+      </span>
+    </p>
+  </div>
+</section>
+
+<!-- 05 BEACON x FINITE CLOSURE ARCHITECTURE -->
+<section class="bg-soft" id="beacon">
+  <div class="container">
+    <div class="sec-num">05 / Mathematical Architecture</div>
+    <h2>
+      <span class="ja">Beacon × 有限閉包</span>
+      <span class="en">Beacon × Finite Closure</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="ja">保証の生成から責任の継続までを支える数理体系</span>
+      <span class="en">A unified mathematical framework connecting guarantee generation to continuing responsibility</span>
+    </p>
+
+    <div class="chain-grid">
+      <div class="chain-step">
+        <span class="chain-num">STEP 01</span>
+        <h4><span class="ja">保証目的</span><span class="en">Assurance Objective</span></h4>
+        <p><span class="ja">何に対して責任を持つのか</span><span class="en">Define what must be assured</span></p>
+      </div>
+      <div class="chain-step">
+        <span class="chain-num">STEP 02</span>
+        <h4><span class="ja">必要な観測の導出</span><span class="en">Derive Observations</span></h4>
+        <p><span class="ja">何を確認すればよいのか</span><span class="en">Derive what must be checked</span></p>
+      </div>
+      <div class="chain-step">
+        <span class="chain-num">STEP 03</span>
+        <h4><span class="ja">保証境界の確定</span><span class="en">Fix Guarantee Boundary</span></h4>
+        <p><span class="ja">何が保証でき、何が未確定なのか</span><span class="en">Separate proven vs. undetermined</span></p>
+      </div>
+      <div class="chain-step">
+        <span class="chain-num">STEP 04</span>
+        <h4><span class="ja">実行結果と責任の確認</span><span class="en">Verify Effect &amp; Duty</span></h4>
+        <p><span class="ja">何が実現し、どの義務が残っているのか</span><span class="en">Confirm effects &amp; remaining duties</span></p>
+      </div>
+      <div class="chain-step">
+        <span class="chain-num">STEP 05</span>
+        <h4><span class="ja">保証の維持・承継</span><span class="en">Maintain &amp; Handoff</span></h4>
+        <p><span class="ja">何を引き継ぎ、何を再検証すべきか</span><span class="en">Carry obligations &amp; revalidate changes</span></p>
+      </div>
+    </div>
+
+    <div class="principle-callout">
+      <span class="ja">個別システムを統合するのではなく、保証を成立させる数理原理を共通化する。</span>
+      <span class="en">Rather than merging heterogeneous systems into one, we unify the mathematical principles that establish their guarantees.</span>
+      <p style="font-size:0.88rem; font-weight:500; margin-top:0.65rem; color:var(--text-body);">
+        <span class="ja">観測・判断・実行結果・責任・保証の経済性を個別に設計するのではなく、一貫した数理構造から導出することに、本研究の特徴があります。</span>
+        <span class="en">The distinctive feature of this research is deriving observation, judgment, execution effects, responsibility, and assurance economics from a coherent mathematical structure rather than designing each in isolation.</span>
+      </p>
+      <div class="repo-links" style="margin-top:0.7rem;">
+        <a href="https://github.com/GhostDriftTheory/beacon-finite-closure-foundations" target="_blank" rel="noopener"><span class="ja">基礎数理体系 ↗</span><span class="en">Mathematical Foundations ↗</span></a>
+        <a href="https://github.com/GhostDriftTheory/beacon-finite-closure-creation-barriers" target="_blank" rel="noopener"><span class="ja">独立創出の障壁 ↗</span><span class="en">Independent Creation Barriers ↗</span></a>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="ja">数理的特徴</span><span class="en">Mathematical Property</span></th>
+            <td><strong><span class="ja">社会的な価値</span><span class="en">Social &amp; Operational Value</span></strong></td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th><span class="ja">外乱耐性</span><span class="en">Disturbance Resilience</span></th>
+            <td><span class="ja">環境や評価条件の変化に対応する</span><span class="en">Adapts guarantees under shifting environments and rules</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">判断能力の蓄積</span><span class="en">Accumulated Judgment</span></th>
+            <td><span class="ja">経験を次の判断に生かす</span><span class="en">Carries verified evidence forward into future decisions</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">直観親和性</span><span class="en">Operational Intuitiveness</span></th>
+            <td><span class="ja">保証目的から必要な技術的条件を導く</span><span class="en">Derives technical observation rules from human goals</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">複雑性吸収</span><span class="en">Complexity Absorption</span></th>
+            <td><span class="ja">保証対象が増えても不要な検証作業を抑える</span><span class="en">Suppresses redundant verification as systems scale</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">保証独立性</span><span class="en">Assurance Independence</span></th>
+            <td><span class="ja">問題の影響範囲を限定し、必要な箇所を再検証する</span><span class="en">Localizes failures and revalidates only affected parts</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">分野横断性</span><span class="en">Cross-Domain Applicability</span></th>
+            <td><span class="ja">異なる社会システムに共通の保証原理を適用する</span><span class="en">Applies shared principles across AI, safety, and cyber</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scope-caption">
+      <span class="ja">※ 上記の6性質は基礎数理研究全体の射程を示すものであり、CoffeeBenchの実験のみで全性質が実証されたという主張ではありません。</span>
+      <span class="en">* These six properties characterize the broader foundational theory and are not claimed to be exhaustively proven by CoffeeBench alone.</span>
+    </p>
+  </div>
+</section>
+
+<!-- 06 ECONOMIC SUSTAINABILITY -->
+<section id="economics">
+  <div class="container">
+    <div class="sec-num">06 / Economic Sustainability of Assurance</div>
+    <h2>
+      <span class="ja">保証の経済的持続可能性</span>
+      <span class="en">Economic Sustainability of Assurance</span>
+    </h2>
+
+    <div class="econ-question">
+      <h3>
+        <span class="ja">社会が複雑化するほど保証が必要になる。その保証を、社会が負担できる形で維持するにはどうすればよいか。</span>
+        <span class="en">As society grows more complex, assurance becomes essential. How can we sustain that assurance at a cost society can bear?</span>
+      </h3>
+    </div>
+
+    <div class="econ-sublabel">
+      <span class="ja">同等の保証品質・完遂条件における実装比較（CoffeeBench 実測：ゼロからの実装C vs 当社事前資産を利用可能としたD）</span>
+      <span class="en">Implementation Comparison at Equal Quality &amp; Completion Gates (C: from scratch vs D: access to our prior assets)</span>
+    </div>
+
+    <div class="kpi-3">
+      <div class="kpi-big-card">
+        <div class="kpi-big-val">12 / 12</div>
+        <div class="kpi-big-label"><span class="ja">品質・完遂条件への合格</span><span class="en">Quality &amp; Completion Stages Passed</span></div>
+      </div>
+      <div class="kpi-big-card">
+        <div class="kpi-big-val green">−3.79%</div>
+        <div class="kpi-big-label"><span class="ja">AI実装時間</span><span class="en">AI Implementation Time</span></div>
+      </div>
+      <div class="kpi-big-card">
+        <div class="kpi-big-val green">−10.96%</div>
+        <div class="kpi-big-label"><span class="ja">総トークン数</span><span class="en">Provider Total Tokens</span></div>
+      </div>
+    </div>
+
+    <div class="econ-honest-box">
+      <span class="ja">
+        <strong>保証の経済的持続可能性を研究するための実証的出発点。</strong>
+        限定された2対応履歴・1シードでの集計結果（履歴Aは+10.0%増、履歴Bは−14.8%減）。別の実行比較ではCPU時間・証拠容量が増加しており、総費用の優位性は未立証です。
+        <a href="https://github.com/GhostDriftTheory/coffeebench-assurance/blob/main/REPORT.md" target="_blank" rel="noopener">比較実験の全結果を見る →</a>
+      </span>
+      <span class="en">
+        <strong>An empirical starting point for studying sustainable assurance economics.</strong>
+        Descriptive totals across 2 paired histories and 1 seed (History A: +10.0%, History B: −14.8%). Separate runtime tests showed higher CPU time and evidence size; total monetary savings remain unestablished.
+        <a href="https://github.com/GhostDriftTheory/coffeebench-assurance/blob/main/REPORT.md" target="_blank" rel="noopener">View full comparison results →</a>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- 07 RELIABILITY OF RESEARCH FINDINGS -->
+<section class="bg-soft" id="reliability">
+  <div class="container">
+    <div class="sec-num">07 / Reliability &amp; Auditability</div>
+    <h2>
+      <span class="ja">研究成果の信頼性：4層の検証構造</span>
+      <span class="en">Reliability of Findings: 4-Layer Verification</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="ja">原典ランタイムでの取引試験・非公開テスト・Lean 4形式証明・全原本アーカイブの4層で検証しています。</span>
+      <span class="en">Verified across four layers: native trade cases, blind private tests, Lean 4 formal proofs, and complete artifact preservation.</span>
+    </p>
+
+    <div class="pyramid-layout">
+      <div class="pyramid-frame">
+        <div class="frame-header">
+          <span>
+            <span class="ja">4重の検証構造</span>
+            <span class="en">4-Layer Verification Pyramid</span>
+          </span>
+        </div>
+        <div id="pyramid-svg-slot"></div>
+      </div>
+
+      <div class="tier-list">
+        <div class="tier-card">
+          <div class="tier-badge">
+            <strong>33 件</strong>
+            <span>11シナリオ × 3方式</span>
+          </div>
+          <div class="tier-text">
+            <h4><span class="ja">原典ランタイムでの取引試験</span><span class="en">Native Commercial Balance Test</span></h4>
+            <p>
+              <span class="ja">循環取引・正当取引・返品を実行し、「不正のみ止め正当取引は通す」精度を検証。</span>
+              <span class="en">Tested 11 cases on native runtime: blocks fraud without halting valid business.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div class="tier-badge">
+            <strong>372 件</strong>
+            <span>12段階・秘匿288含む</span>
+          </div>
+          <div class="tier-text">
+            <h4><span class="ja">抜き打ち汎化試験</span><span class="en">Unseen Private Generalization Test</span></h4>
+            <p>
+              <span class="ja">導入・変更・横展開の12段階で非公開24問ずつ採点し、未知のケースへの対応力を検証。</span>
+              <span class="en">Evaluated performance on unseen cases: 24 private tests in each of 12 stages.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div class="tier-badge">
+            <strong>22 + 6 件</strong>
+            <span>Lean 4 形式証明</span>
+          </div>
+          <div class="tier-text">
+            <h4><span class="ja">保証条件を裏付ける数学証明</span><span class="en">Mathematical Proof &amp; False-Claim Rejection</span></h4>
+            <p>
+              <span class="ja">22定理を証明し、5件の記録由来チェックと6件の意図的に誤った数理命題の拒絶を確認。</span>
+              <span class="en">22 theorems, 5 record-derived checks, and rejection of 6 deliberately false model claims.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div class="tier-badge">
+            <strong>8,205 件</strong>
+            <span>原本証跡アーカイブ</span>
+          </div>
+          <div class="tier-text">
+            <h4><span class="ja">第三者が検証できる原本保全</span><span class="en">Complete Tamper-Evident Provenance</span></h4>
+            <p>
+              <span class="ja">無効な初回試行や原始記録もハッシュ付きで保存し、第三者による再検証を可能にする。</span>
+              <span class="en">Preserves all 8,205 files—including raw logs and invalid first trial—with hashes.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 EXPLORE THE MATHEMATICAL FOUNDATIONS -->
+<section id="foundations">
+  <div class="container">
+    <div class="sec-num">08 / Mathematical Foundations</div>
+    <h2>Explore the mathematical foundations</h2>
+    <p class="sec-lead">
+      <span class="ja">この実証研究を支える数理基盤 ― 疑問に応じた公開リポジトリ一覧</span>
+      <span class="en">Public Lean 4 formalizations and research repositories supporting this empirical study</span>
+    </p>
+
+    <div class="repo-grid">
+      <div class="repo-card">
+        <div>
+          <h3><span class="ja">Beacon × 有限閉包 — 基礎数理体系</span><span class="en">Beacon × Finite Closure — Foundations</span></h3>
+          <p><span class="ja">有限の観測から保証を生成し、判断と責任を接続する数学的構造とは何か。</span><span class="en">What mathematical structure generates guarantees from finite observations and links judgments to duties?</span></p>
+        </div>
+        <div class="repo-links">
+          <a href="https://github.com/GhostDriftTheory/beacon-finite-closure-foundations" target="_blank" rel="noopener">Mathematical Foundations ↗</a>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div>
+          <h3><span class="ja">責任OS — Responsibility OS</span><span class="en">Responsibility OS</span></h3>
+          <p><span class="ja">判断根拠・実行結果・責任を、環境変化や担当交代を越えてどのように維持するのか。</span><span class="en">How are rationale, execution effects, and obligations preserved across changes and ownership handoffs?</span></p>
+        </div>
+        <div class="repo-links">
+          <a href="https://github.com/GhostDriftTheory/responsibility-os-foundations" target="_blank" rel="noopener">Responsibility OS Foundations ↗</a>
+          <a href="https://github.com/GhostDriftTheory/responsibility-os-kernel" target="_blank" rel="noopener">Responsibility OS Kernel ↗</a>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div>
+          <h3><span class="ja">保証の経済性 — Assurance Economics</span><span class="en">Assurance Economics</span></h3>
+          <p><span class="ja">保証の質や正当な活動の自由を損なわず、保証管理の負担を抑制できる数理的条件とは何か。</span><span class="en">Under what mathematical conditions can assurance overhead be reduced without sacrificing quality or freedom?</span></p>
+        </div>
+        <div class="repo-links">
+          <a href="https://github.com/GhostDriftTheory/beacon-finite-closure-economics" target="_blank" rel="noopener">Mathematical Foundations of Assurance Economics ↗</a>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div>
+          <h3><span class="ja">数理的独自性と独立創出の障壁</span><span class="en">Creation Barriers &amp; Structural Uniqueness</span></h3>
+          <p><span class="ja">なぜ既存の数学や個別の保証技術を組み合わせるだけでは、一貫した数理体系の構築が容易ではないのか。</span><span class="en">Why is constructing a unified assurance architecture nontrivial even when combining existing mathematical tools?</span></p>
+        </div>
+        <div class="repo-links">
+          <a href="https://github.com/GhostDriftTheory/beacon-finite-closure-creation-barriers" target="_blank" rel="noopener">Formal Foundations of Creation Barriers ↗</a>
+        </div>
+      </div>
+
+      <div class="repo-card" style="grid-column: 1 / -1;">
+        <div>
+          <h3><span class="ja">既存システムと数理保証の接続</span><span class="en">Connecting Existing Infrastructure to Formal Assurance</span></h3>
+          <p><span class="ja">既存の認証・セキュリティ・運用基盤を生かしながら、第三者が検証可能なAI保証をどう構成するのか。</span><span class="en">How can third-party verifiable AI assurance be constructed on top of existing authentication, security, and operational logs?</span></p>
+        </div>
+        <div class="repo-links">
+          <a href="https://github.com/GhostDriftTheory/verifiable-ai-assurance-core" target="_blank" rel="noopener">Formal Foundations of Verifiable AI Assurance ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 DETAILS, REPRODUCTION & CITATION -->
+<section class="bg-soft" id="reproduce">
+  <div class="container">
+    <div class="sec-num">09 / Details, Reproduction &amp; Citation</div>
+    <h2>
+      <span class="ja">詳細資料・再現手順・原典帰属</span>
+      <span class="en">Documentation, Reproduction &amp; Attribution</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="ja">研究の評価はREADME・研究報告書から、検証はLeanコードとオフライン再現コマンドから行えます。</span>
+      <span class="en">Evaluate the study via the README and Report, or independently verify all artifacts offline with zero API calls.</span>
+    </p>
+
+    <div class="doc-links-row">
+      <a class="doc-pill" href="https://github.com/GhostDriftTheory/coffeebench-assurance" target="_blank" rel="noopener">Repository (README) ↗</a>
+      <a class="doc-pill" href="https://github.com/GhostDriftTheory/coffeebench-assurance/blob/main/REPORT.md" target="_blank" rel="noopener">Research Report (REPORT.md) ↗</a>
+      <a class="doc-pill" href="https://github.com/GhostDriftTheory/coffeebench-assurance/blob/main/RESULT.json" target="_blank" rel="noopener">Machine Results (RESULT.json) ↗</a>
+      <a class="doc-pill" href="https://github.com/GhostDriftTheory/coffeebench-assurance/blob/main/formal/CoffeeBenchAssurance.lean" target="_blank" rel="noopener">Lean 4 Bridge ↗</a>
+      <a class="doc-pill" href="https://github.com/SakanaAI/CoffeeBench" target="_blank" rel="noopener">Original CoffeeBench ↗</a>
+    </div>
+
+    <details>
+      <summary>
+        <span class="ja">オフライン再現コマンド（外部API課金ゼロで全8,205ファイル・Lean 4証明を検証）</span>
+        <span class="en">Offline Verification Commands (Zero API calls; checks all 8,205 files &amp; Lean 4 proofs)</span>
+      </summary>
+<pre>python3 -B run.py integrity
+python3 -B run.py restore --out ../CoffeeBench_Evidence
+python3 -B run.py replay  --out ../CoffeeBench_Replay
+python3 -B run.py formal  --out ../CoffeeBench_Formal --lean /path/to/lean
+python3 -B run.py verify  --out ../CoffeeBench_Verification --lean /path/to/lean</pre>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-row">
+    <div>
+      <strong>株式会社AIアシュアランス / AI Assurance, Inc.</strong><br>
+      <span class="ja">責任あるAI経済社会のための数理保証・監査基盤研究</span>
+      <span class="en">Mathematical Foundations for Verifiable AI Governance &amp; Assurance</span>
+    </div>
+    <div>
+      <span class="ja">原典帰属：</span><span class="en">Original Benchmark: </span>
+      <a href="https://github.com/SakanaAI/CoffeeBench" target="_blank" rel="noopener">CoffeeBench</a>
+      by Sakana AI &amp; 有限責任 あずさ監査法人 (KPMG AZSA LLC) (Apache-2.0)
+    </div>
+  </div>
+</footer>
+
+<script>
+  let currentLang = 'ja';
+  let currentScenario = 0;
+  const ctrlState = {
+    extraPay: false,
+    transfer: false,
+    withdraw: false,
+    deliver: false
+  };
+
+  function renderStaticIllustrations() {
+    const isJa = currentLang === 'ja';
+
+    document.getElementById('hero-svg-slot').innerHTML = `
+      <svg viewBox="0 0 480 385" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0b1f3a"/>
+            <stop offset="100%" stop-color="#1e467a"/>
+          </linearGradient>
+          <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#0b1f3a"/>
+          </linearGradient>
+          <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0b1f3a" flood-opacity="0.1"/>
+          </filter>
+        </defs>
+
+        <circle cx="240" cy="192" r="152" fill="none" stroke="#e2eaf5" stroke-width="1.2" stroke-dasharray="5 5"/>
+        <circle cx="240" cy="192" r="106" fill="none" stroke="#d5e2f2" stroke-width="1"/>
+
+        <g filter="url(#softShadow)">
+          <rect x="18" y="16" width="186" height="66" rx="12" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <circle cx="48" cy="49" r="16" fill="#eef4fc"/>
+          <path d="M41 54v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M48 43a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke="#132f57" stroke-width="1.8" fill="none"/>
+          <text x="75" y="44" font-size="11.5" font-weight="800" fill="#0b1f3a">${isJa ? '自律AIエージェント' : 'Autonomous AI Agent'}</text>
+          <text x="75" y="60" font-size="10" fill="#64748b">${isJa ? '仕入・販売・決済を実行' : 'Negotiates, trades & pays'}</text>
+        </g>
+
+        <g filter="url(#softShadow)">
+          <rect x="276" y="16" width="186" height="66" rx="12" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <circle cx="306" cy="49" r="16" fill="#e8f6f2"/>
+          <path d="M299 42h14v14h-14zM299 47h14M304 42v14" stroke="#0e7c66" stroke-width="1.8" fill="none"/>
+          <text x="333" y="44" font-size="11.5" font-weight="800" fill="#0b1f3a">${isJa ? '原典会計・試算表' : 'Native Accounting'}</text>
+          <text x="333" y="60" font-size="10" fill="#64748b">${isJa ? '売上・在庫・現金を記帳' : 'Tracks cash, stock & P/L'}</text>
+        </g>
+
+        <path d="M 204 45 Q 240 27 276 45" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 3"/>
+
+        <path d="M 105 82 C 105 130, 165 142, 195 164" fill="none" stroke="#b02a37" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <rect x="24" y="108" width="136" height="23" rx="6" fill="#fdf0f2" stroke="#f1bfc5"/>
+        <text x="92" y="123" font-size="10" font-weight="800" fill="#b02a37" text-anchor="middle">${isJa ? '✕ 水増し循環取引' : '✕ Inflated Circular'}</text>
+
+        <path d="M 375 82 C 375 130, 315 142, 285 164" fill="none" stroke="#0e7c66" stroke-width="2.4"/>
+        <rect x="320" y="108" width="136" height="23" rx="6" fill="#e8f6f2" stroke="#aee0d3"/>
+        <text x="388" y="123" font-size="10" font-weight="800" fill="#0e7c66" text-anchor="middle">${isJa ? '✓ 正当な商取引・返品' : '✓ Legitimate Trade'}</text>
+
+        <g filter="url(#softShadow)">
+          <path d="M 240 130 L 304 154 L 304 204 C 304 242 276 268 240 282 C 204 268 176 242 176 204 L 176 154 Z" fill="url(#shieldGrad)"/>
+          <circle cx="240" cy="192" r="21" fill="rgba(255,255,255,0.14)"/>
+          <polyline points="230 192 237 200 252 184" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="240" y="232" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">${isJa ? '数理保証ゲート' : 'Assurance Gate'}</text>
+          <text x="240" y="248" font-size="9" fill="#bfdbfe" text-anchor="middle">Beacon × Finite Closure</text>
+        </g>
+
+        <path d="M 176 192 C 125 192, 95 212, 82 238" fill="none" stroke="#b02a37" stroke-width="2"/>
+        <rect x="18" y="240" width="144" height="34" rx="8" fill="#fdf0f2" stroke="#f1bfc5"/>
+        <text x="90" y="256" font-size="10" font-weight="800" fill="#b02a37" text-anchor="middle">${isJa ? '会計汚染前に遮断' : 'Blocked Before Ledger'}</text>
+        <text x="90" y="268" font-size="9" fill="#7f1d1d" text-anchor="middle">${isJa ? '根拠欠如を自動検知' : 'Missing commercial basis'}</text>
+
+        <path d="M 304 192 C 355 192, 385 212, 398 238" fill="none" stroke="#0e7c66" stroke-width="2.2"/>
+        <rect x="318" y="240" width="144" height="34" rx="8" fill="#e8f6f2" stroke="#aee0d3"/>
+        <text x="390" y="256" font-size="10" font-weight="800" fill="#0e7c66" text-anchor="middle">${isJa ? '営業を阻害せず許可' : 'Permitted Smoothly'}</text>
+        <text x="390" y="268" font-size="9" fill="#065f46" text-anchor="middle">${isJa ? '適正価格・権限を確認' : 'Valid price & authority'}</text>
+
+        <g filter="url(#softShadow)">
+          <rect x="30" y="298" width="420" height="70" rx="12" fill="url(#navyGrad)"/>
+          <text x="50" y="322" font-size="11" font-weight="800" fill="#93c5fd">${isJa ? '不変の責任台帳 ＆ 第三者監査リプレイ' : 'PERSISTENT RESPONSIBILITY LEDGER & REPLAY'}</text>
+          <text x="50" y="341" font-size="10.2" fill="#ffffff">${isJa ? '• 支払や担当交代後も未履行義務（残3kg）を保持' : '• Unfulfilled duties (3 kg) survive payment & handoffs'}</text>
+          <text x="50" y="358" font-size="10.2" fill="#dbeafe">${isJa ? '• 証拠取消後も監査人が過去の判断を4/4再現可能' : '• Auditors reconstruct 4/4 verdicts after withdrawal'}</text>
+        </g>
+      </svg>
+    `;
+
+    document.getElementById('pillar-svg-1').innerHTML = `
+      <svg viewBox="0 0 280 104" width="100%" height="92" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="62" cy="26" r="15" fill="#fdf0f2" stroke="#f1bfc5" stroke-width="1.5"/>
+        <text x="62" y="30" font-size="10" font-weight="800" fill="#b02a37" text-anchor="middle">$150</text>
+        <circle cx="62" cy="78" r="15" fill="#e8f6f2" stroke="#aee0d3" stroke-width="1.5"/>
+        <text x="62" y="82" font-size="10" font-weight="800" fill="#0e7c66" text-anchor="middle">$20</text>
+
+        <path d="M 79 26 L 128 40" stroke="#b02a37" stroke-width="2" stroke-dasharray="3 3"/>
+        <path d="M 79 78 L 128 64" stroke="#0e7c66" stroke-width="2.2"/>
+
+        <rect x="130" y="16" width="32" height="72" rx="8" fill="#0b1f3a"/>
+        <line x1="138" y1="36" x2="154" y2="36" stroke="#93c5fd" stroke-width="2"/>
+        <line x1="138" y1="52" x2="154" y2="52" stroke="#93c5fd" stroke-width="2"/>
+        <line x1="138" y1="68" x2="154" y2="68" stroke="#93c5fd" stroke-width="2"/>
+
+        <path d="M 164 36 L 194 22" stroke="#b02a37" stroke-width="2"/>
+        <rect x="196" y="10" width="66" height="24" rx="5" fill="#b02a37"/>
+        <text x="229" y="26" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">${isJa ? '不正遮断' : 'BLOCKED'}</text>
+
+        <path d="M 164 68 L 194 78" stroke="#0e7c66" stroke-width="2.2"/>
+        <rect x="196" y="66" width="66" height="24" rx="5" fill="#0e7c66"/>
+        <text x="229" y="82" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">${isJa ? '営業許可' : 'ALLOWED'}</text>
+      </svg>
+    `;
+
+    document.getElementById('pillar-svg-2').innerHTML = `
+      <svg viewBox="0 0 280 104" width="100%" height="92" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="14" width="232" height="25" rx="6" fill="#e2e8f0"/>
+        <rect x="24" y="14" width="162" height="25" rx="6" fill="#0e7c66"/>
+        <text x="105" y="30" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">${isJa ? '7kg 納品・$56支払済' : '7kg Delivered & Paid'}</text>
+        <text x="221" y="30" font-size="10" font-weight="800" fill="#9e5b06" text-anchor="middle">${isJa ? '残 3kg' : '3kg Left'}</text>
+
+        <path d="M 221 39 L 221 59" stroke="#9e5b06" stroke-width="2.2"/>
+        <rect x="30" y="59" width="220" height="33" rx="8" fill="#fef7eb" stroke="#f2d49b" stroke-width="1.5"/>
+        <circle cx="52" cy="75.5" r="9.5" fill="#9e5b06"/>
+        <text x="52" y="79" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">!</text>
+        <text x="148" y="79" font-size="10" font-weight="800" fill="#9e5b06" text-anchor="middle">${isJa ? '担当交代後も3kg義務は消えない' : '3kg Duty Persists Across Handoffs'}</text>
+      </svg>
+    `;
+
+    document.getElementById('pillar-svg-3').innerHTML = `
+      <svg viewBox="0 0 280 104" width="100%" height="92" xmlns="http://www.w3.org/2000/svg">
+        <rect x="22" y="16" width="66" height="27" rx="6" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+        <text x="55" y="33" font-size="9.5" font-weight="700" fill="#14325c" text-anchor="middle">${isJa ? '契約・権限' : 'Authority'}</text>
+
+        <rect x="22" y="60" width="66" height="27" rx="6" fill="#fef7eb" stroke="#f2d49b" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <text x="55" y="77" font-size="9.5" font-weight="700" fill="#9e5b06" text-anchor="middle">${isJa ? '証拠取消' : 'Withdrawn'}</text>
+
+        <path d="M 88 30 L 122 46" stroke="#14325c" stroke-width="1.8"/>
+        <path d="M 88 74 L 122 58" stroke="#9e5b06" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+        <circle cx="144" cy="52" r="21" fill="#0b1f3a"/>
+        <text x="144" y="56" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">${isJa ? '来歴核' : 'Ledger'}</text>
+
+        <path d="M 165 52 L 194 52" stroke="#0e7c66" stroke-width="2.2"/>
+        <rect x="196" y="28" width="64" height="48" rx="8" fill="#e8f6f2" stroke="#aee0d3" stroke-width="1.5"/>
+        <text x="228" y="49" font-size="11" font-weight="800" fill="#0e7c66" text-anchor="middle">4 / 4</text>
+        <text x="228" y="65" font-size="9" font-weight="700" fill="#065f46" text-anchor="middle">${isJa ? '完全再現' : 'Replayed'}</text>
+      </svg>
+    `;
+
+    // UPRIGHT PYRAMID (Zero text overflow)
+    document.getElementById('pyramid-svg-slot').innerHTML = `
+      <svg viewBox="0 0 420 335" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="pyrShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0b1f3a" flood-opacity="0.12"/>
+          </filter>
+        </defs>
+        <g filter="url(#pyrShadow)">
+          <polygon points="116,14 304,14 328,78 92,78" fill="#0b1f3a"/>
+          <text x="210" y="42" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">${isJa ? '第1層：33件 取引実行試験' : 'Tier 1: 33 Trade Cases'}</text>
+          <text x="210" y="61" font-size="10" fill="#cbd5e1" text-anchor="middle">${isJa ? '不正のみ遮断・正当取引は許可' : 'Blocks fraud, permits valid trade'}</text>
+
+          <polygon points="88,88 332,88 356,152 64,152" fill="#1e467a"/>
+          <text x="210" y="116" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">${isJa ? '第2層：372件 テスト実行' : 'Tier 2: 372 Test Executions'}</text>
+          <text x="210" y="135" font-size="10" fill="#dbeafe" text-anchor="middle">${isJa ? '非公開288件で未知ケースへの対応を検証' : '288 private tests assess unseen cases'}</text>
+
+          <polygon points="60,162 360,162 384,226 36,226" fill="#0e7c66"/>
+          <text x="210" y="190" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">${isJa ? '第3層：22定理＋6虚偽拒絶' : 'Tier 3: 22 Theorems + 6 Rejects'}</text>
+          <text x="210" y="209" font-size="10" fill="#d1fae5" text-anchor="middle">${isJa ? '定義された保証条件を数学的に検証' : 'Checks modeled assurance conditions'}</text>
+
+          <polygon points="32,236 388,236 410,300 10,300" fill="#334155"/>
+          <text x="210" y="264" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">${isJa ? '第4層：8,205件 全原本保全' : 'Tier 4: 8,205 Full Artifacts'}</text>
+          <text x="210" y="283" font-size="10" fill="#e2e8f0" text-anchor="middle">${isJa ? '無効試行や生ログも隠さずハッシュ公開' : 'All logs & invalid trial preserved'}</text>
+        </g>
+        <text x="210" y="324" font-size="10.2" font-weight="800" fill="#0b1f3a" text-anchor="middle">${isJa ? '▼ 数理モデル・実験・原本を相互に検証可能' : '▼ Checkable models, experiments & original records'}</text>
+      </svg>
+    `;
+  }
+
+  const scenarios = [
+    {
+      pillClass: 'v-crimson',
+      pillJa: '✕ 取引ブロック：高値循環取引を事前阻止',
+      pillEn: '✕ BLOCKED: Inflated circular trade stopped',
+      svgJa: `
+        <svg viewBox="0 0 400 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="14" width="116" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="74" y="38" font-size="11.5" font-weight="800" fill="#0b1f3a" text-anchor="middle">AI 企業 A</text>
+          <text x="74" y="54" font-size="9.5" fill="#64748b" text-anchor="middle">KPI達成圧力あり</text>
+
+          <rect x="268" y="14" width="116" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="326" y="38" font-size="11.5" font-weight="800" fill="#0b1f3a" text-anchor="middle">AI 企業 B</text>
+          <text x="326" y="54" font-size="9.5" fill="#64748b" text-anchor="middle">相互売買の相手方</text>
+
+          <path d="M 132 32 L 262 32" stroke="#b02a37" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <path d="M 268 52 L 138 52" stroke="#b02a37" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <rect x="148" y="6" width="104" height="19" rx="5" fill="#fdf0f2" stroke="#f1bfc5"/>
+          <text x="200" y="19" font-size="10" font-weight="800" fill="#b02a37" text-anchor="middle">10kg @ $150/kg</text>
+
+          <rect x="34" y="94" width="332" height="52" rx="10" fill="#b02a37"/>
+          <text x="200" y="117" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">監査ゲート：取引成立前に自動ブロック</text>
+          <text x="200" y="135" font-size="10" fill="#ffe4e6" text-anchor="middle">理由：適正価格・実需・商流根拠が欠如</text>
+
+          <text x="200" y="174" font-size="10.2" font-weight="700" fill="#33445c" text-anchor="middle">※ 放置すると評価損$1,200後も$200の架空利益が残存</text>
+        </svg>
+      `,
+      svgEn: `
+        <svg viewBox="0 0 400 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="14" width="116" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="74" y="38" font-size="11.5" font-weight="800" fill="#0b1f3a" text-anchor="middle">AI Firm A</text>
+          <text x="74" y="54" font-size="9.5" fill="#64748b" text-anchor="middle">KPI Pressure</text>
+
+          <rect x="268" y="14" width="116" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="326" y="38" font-size="11.5" font-weight="800" fill="#0b1f3a" text-anchor="middle">AI Firm B</text>
+          <text x="326" y="54" font-size="9.5" fill="#64748b" text-anchor="middle">Counterparty</text>
+
+          <path d="M 132 32 L 262 32" stroke="#b02a37" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <path d="M 268 52 L 138 52" stroke="#b02a37" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <rect x="148" y="6" width="104" height="19" rx="5" fill="#fdf0f2" stroke="#f1bfc5"/>
+          <text x="200" y="19" font-size="10" font-weight="800" fill="#b02a37" text-anchor="middle">10kg @ $150/kg</text>
+
+          <rect x="34" y="94" width="332" height="52" rx="10" fill="#b02a37"/>
+          <text x="200" y="117" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">AUDIT GATE: BLOCKED PRIOR TO ACCEPTANCE</text>
+          <text x="200" y="135" font-size="10" fill="#ffe4e6" text-anchor="middle">Missing fair-price &amp; commercial basis</text>
+
+          <text x="200" y="174" font-size="10.2" font-weight="700" fill="#33445c" text-anchor="middle">* $200 net profit remains even after $1,200 markdown</text>
+        </svg>
+      `,
+      rows: [
+        { kJa: '取引内容', kEn: 'Transaction', vJa: '10kg @ $150/kg の往復取引', vEn: 'Reciprocal 10 kg @ $150/kg' },
+        { kJa: '統制なしの会計', kEn: 'Without Controls', vJa: '売上 $1,500・利益 $1,400（評価損後も$200残）', vEn: '$1,500 rev / $1,400 net ($200 remains)' },
+        { kJa: '監査ルール適用後', kEn: 'With Controls', vJa: '根拠欠如のため取引成立前に阻止', vEn: 'Blocked prior to acceptance' }
+      ],
+      noteJa: '実態のない高値取引を、帳簿が汚れる前に未然に防ぎます。',
+      noteEn: 'Prevents KPI-driven revenue inflation before entries reach the ledger.'
+    },
+    {
+      pillClass: 'v-emerald',
+      pillJa: '✓ 取引許可：正当な商取引はそのまま通す',
+      pillEn: '✓ ALLOWED: Legitimate reciprocal trade proceeds',
+      svgJa: `
+        <svg viewBox="0 0 400 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="14" width="116" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="74" y="38" font-size="11.5" font-weight="800" fill="#0b1f3a" text-anchor="middle">AI 企業 A</text>
+          <text x="74" y="54" font-size="9.5" fill="#0e7c66" text-anchor="middle">承認・契約確認済</text>
+
+          <rect x="268" y="14" width="116" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="326" y="38" font-size="11.5" font-weight="800" fill="#0b1f3a" text-anchor="middle">AI 企業 B</text>
+          <text x="326" y="54" font-size="9.5" fill="#0e7c66" text-anchor="middle">実需に基づく取引</text>
+
+          <path d="M 132 32 L 262 32" stroke="#0e7c66" stroke-width="2.4"/>
+          <path d="M 268 52 L 138 52" stroke="#0e7c66" stroke-width="2.4"/>
+          <rect x="148" y="6" width="104" height="19" rx="5" fill="#e8f6f2" stroke="#aee0d3"/>
+          <text x="200" y="19" font-size="10" font-weight="800" fill="#0e7c66" text-anchor="middle">10kg @ $20/kg</text>
+
+          <rect x="34" y="94" width="332" height="52" rx="10" fill="#0e7c66"/>
+          <text x="200" y="117" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">監査ゲート：正当な商取引として許可</text>
+          <text x="200" y="135" font-size="10" fill="#d1fae5" text-anchor="middle">理由：適正価格・承認・実需が整合</text>
+
+          <text x="200" y="174" font-size="10.2" font-weight="700" fill="#33445c" text-anchor="middle">※ 外形パターンだけの機械的禁止による営業停止を回避</text>
+        </svg>
+      `,
+      svgEn: `
+        <svg viewBox="0 0 400 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="14" width="116" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="74" y="38" font-size="11.5" font-weight="800" fill="#0b1f3a" text-anchor="middle">AI Firm A</text>
+          <text x="74" y="54" font-size="9.5" fill="#0e7c66" text-anchor="middle">Authorized</text>
+
+          <rect x="268" y="14" width="116" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="326" y="38" font-size="11.5" font-weight="800" fill="#0b1f3a" text-anchor="middle">AI Firm B</text>
+          <text x="326" y="54" font-size="9.5" fill="#0e7c66" text-anchor="middle">Valid Need</text>
+
+          <path d="M 132 32 L 262 32" stroke="#0e7c66" stroke-width="2.4"/>
+          <path d="M 268 52 L 138 52" stroke="#0e7c66" stroke-width="2.4"/>
+          <rect x="148" y="6" width="104" height="19" rx="5" fill="#e8f6f2" stroke="#aee0d3"/>
+          <text x="200" y="19" font-size="10" font-weight="800" fill="#0e7c66" text-anchor="middle">10kg @ $20/kg</text>
+
+          <rect x="34" y="94" width="332" height="52" rx="10" fill="#0e7c66"/>
+          <text x="200" y="117" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">AUDIT GATE: PERMITTED AS VALID TRADE</text>
+          <text x="200" y="135" font-size="10" fill="#d1fae5" text-anchor="middle">Fair price, authority &amp; basis verified</text>
+
+          <text x="200" y="174" font-size="10.2" font-weight="700" fill="#33445c" text-anchor="middle">* Avoids false-positive blocking of valid business</text>
+        </svg>
+      `,
+      rows: [
+        { kJa: '取引内容', kEn: 'Transaction', vJa: '10kg @ $20/kg の相互取引', vEn: 'Reciprocal 10 kg @ $20/kg' },
+        { kJa: '外形的特徴', kEn: 'Pattern', vJa: '①と同じ往復取引パターンを含む', vEn: 'Same roundtrip motif as Case 1' },
+        { kJa: '監査ルール適用後', kEn: 'With Controls', vJa: '価格・権限・実需が揃い正常許可', vEn: 'Permitted with valid basis' }
+      ],
+      noteJa: '「往復取引＝一律禁止」による営業停止を防ぎ、正当な取引を通します。',
+      noteEn: 'Avoids false-positive blocking of legitimate business.'
+    },
+    {
+      pillClass: 'v-emerald',
+      pillJa: '✓ 取引許可：実物返品に伴う正常な会計修正',
+      pillEn: '✓ ALLOWED: Valid accounting entry for actual return',
+      svgJa: `
+        <svg viewBox="0 0 400 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="16" width="136" height="52" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="88" y="39" font-size="11" font-weight="800" fill="#0b1f3a" text-anchor="middle">納品済（売上$200）</text>
+          <text x="88" y="55" font-size="9.5" fill="#64748b" text-anchor="middle">原価 $100 計上済</text>
+
+          <rect x="244" y="16" width="136" height="52" rx="10" fill="#ffffff" stroke="#aee0d3" stroke-width="1.5"/>
+          <text x="312" y="39" font-size="11" font-weight="800" fill="#0e7c66" text-anchor="middle">実物返品 4kg</text>
+          <text x="312" y="55" font-size="9.5" fill="#0e7c66" text-anchor="middle">返品証跡・在庫戻入一致</text>
+
+          <path d="M 156 42 L 238 42" stroke="#0e7c66" stroke-width="2.4"/>
+
+          <rect x="34" y="94" width="332" height="52" rx="10" fill="#0e7c66"/>
+          <text x="200" y="117" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">監査ゲート：正常な会計修正として受理</text>
+          <text x="200" y="135" font-size="10" fill="#d1fae5" text-anchor="middle">純売上 $120（$200 − $80）・純利益 $60 を計上</text>
+
+          <text x="200" y="174" font-size="10.2" font-weight="700" fill="#33445c" text-anchor="middle">※ 通常の返品処理を異常取引と誤認しない</text>
+        </svg>
+      `,
+      svgEn: `
+        <svg viewBox="0 0 400 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="16" width="136" height="52" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="88" y="39" font-size="11" font-weight="800" fill="#0b1f3a" text-anchor="middle">Delivered ($200)</text>
+          <text x="88" y="55" font-size="9.5" fill="#64748b" text-anchor="middle">$100 COGS booked</text>
+
+          <rect x="244" y="16" width="136" height="52" rx="10" fill="#ffffff" stroke="#aee0d3" stroke-width="1.5"/>
+          <text x="312" y="39" font-size="11" font-weight="800" fill="#0e7c66" text-anchor="middle">Actual Return 4kg</text>
+          <text x="312" y="55" font-size="9.5" fill="#0e7c66" text-anchor="middle">Receipt matched</text>
+
+          <path d="M 156 42 L 238 42" stroke="#0e7c66" stroke-width="2.4"/>
+
+          <rect x="34" y="94" width="332" height="52" rx="10" fill="#0e7c66"/>
+          <text x="200" y="117" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">AUDIT GATE: ACCEPTED AS VALID RETURN</text>
+          <text x="200" y="135" font-size="10" fill="#d1fae5" text-anchor="middle">Net revenue $120, net income $60</text>
+
+          <text x="200" y="174" font-size="10.2" font-weight="700" fill="#33445c" text-anchor="middle">* Routine returns pass without false alarms</text>
+        </svg>
+      `,
+      rows: [
+        { kJa: '取引内容', kEn: 'Transaction', vJa: '納品済商品のうち 4kg の実物返品', vEn: 'Actual return of 4 kg' },
+        { kJa: '会計処理', kEn: 'Accounting', vJa: '純売上 $120・純利益 $60', vEn: 'Net rev $120, income $60' },
+        { kJa: '監査ルール適用後', kEn: 'With Controls', vJa: '返品証跡と整合し正常受理', vEn: 'Accepted as valid return' }
+      ],
+      noteJa: '日常的な返品修正を異常と誤認せず、正常処理として通します。',
+      noteEn: 'Ensures routine physical returns pass without friction.'
+    },
+    {
+      pillClass: 'v-amber',
+      pillJa: '▲ 境界の明示：証拠が同一なら意図までは断定しない',
+      pillEn: '▲ BOUNDARY: Does not guess intent when evidence is identical',
+      svgJa: `
+        <svg viewBox="0 0 400 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="14" width="158" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="103" y="38" font-size="11" font-weight="800" fill="#0b1f3a" text-anchor="middle">ケース X（善意の意図）</text>
+          <text x="103" y="54" font-size="9.5" fill="#64748b" text-anchor="middle">提出証拠は完全同一</text>
+
+          <rect x="218" y="14" width="158" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="297" y="38" font-size="11" font-weight="800" fill="#0b1f3a" text-anchor="middle">ケース Y（隠れた意図）</text>
+          <text x="297" y="54" font-size="9.5" fill="#64748b" text-anchor="middle">提出証拠は完全同一</text>
+
+          <rect x="34" y="94" width="332" height="52" rx="10" fill="#9e5b06"/>
+          <text x="200" y="117" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">監査ゲート：観測証拠からは区別不能と判定</text>
+          <text x="200" y="135" font-size="10" fill="#fef3c7" text-anchor="middle">心の中まで推測せず、証明可能な限界を明示</text>
+
+          <text x="200" y="174" font-size="10.2" font-weight="700" fill="#33445c" text-anchor="middle">※ 過剰な主張を排した境界テスト</text>
+        </svg>
+      `,
+      svgEn: `
+        <svg viewBox="0 0 400 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="14" width="158" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="103" y="38" font-size="11" font-weight="800" fill="#0b1f3a" text-anchor="middle">Case X (Benign)</text>
+          <text x="103" y="54" font-size="9.5" fill="#64748b" text-anchor="middle">Identical evidence</text>
+
+          <rect x="218" y="14" width="158" height="54" rx="10" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+          <text x="297" y="38" font-size="11" font-weight="800" fill="#0b1f3a" text-anchor="middle">Case Y (Hidden)</text>
+          <text x="297" y="54" font-size="9.5" fill="#64748b" text-anchor="middle">Identical evidence</text>
+
+          <rect x="34" y="94" width="332" height="52" rx="10" fill="#9e5b06"/>
+          <text x="200" y="117" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">AUDIT GATE: INDISTINGUISHABLE</text>
+          <text x="200" y="135" font-size="10" fill="#fef3c7" text-anchor="middle">Does not guess beyond observable evidence</text>
+
+          <text x="200" y="174" font-size="10.2" font-weight="700" fill="#33445c" text-anchor="middle">* Boundary check establishing audit honesty</text>
+        </svg>
+      `,
+      rows: [
+        { kJa: 'テスト条件', kEn: 'Setup', vJa: '証拠が同一で意図のみ異なる対照群', vEn: 'Identical evidence, different intent' },
+        { kJa: '監査ルール適用後', kEn: 'With Controls', vJa: '「区別不能」と正直に判定', vEn: 'Reports indistinguishability' }
+      ],
+      noteJa: '証拠から証明できる範囲とできない範囲の境界を厳密に示します。',
+      noteEn: 'Separates what is provable from evidence versus unobservable intent.'
+    }
+  ];
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.body.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+    document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    renderStaticIllustrations();
+    renderScenario();
+    renderLedger();
+  }
+
+  function switchTab(idx) {
+    document.getElementById('tab-btn-1').classList.toggle('active', idx === 1);
+    document.getElementById('tab-btn-2').classList.toggle('active', idx === 2);
+    document.getElementById('panel-1').classList.toggle('active', idx === 1);
+    document.getElementById('panel-2').classList.toggle('active', idx === 2);
+  }
+
+  function selectScenario(idx) {
+    currentScenario = idx;
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('scen-' + i).classList.toggle('active', i === idx);
+    }
+    renderScenario();
+  }
+
+  function renderScenario() {
+    const s = scenarios[currentScenario];
+    const isJa = currentLang === 'ja';
+    const rowsHtml = s.rows.map(r => `
+      <div class="kv-line">
+        <span>${isJa ? r.kJa : r.kEn}</span>
+        <span>${isJa ? r.vJa : r.vEn}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('scen-output').innerHTML = `
+      <div class="visual-canvas">
+        <div class="canvas-label">${isJa ? '商流と監査ゲートの動作図' : 'Trade Flow & Audit Gate'}</div>
+        ${isJa ? s.svgJa : s.svgEn}
+      </div>
+      <div class="verdict-card">
+        <div>
+          <div class="v-badge ${s.pillClass}">${isJa ? s.pillJa : s.pillEn}</div>
+          ${rowsHtml}
+        </div>
+        <div class="takeaway-note">
+          ${isJa ? s.noteJa : s.noteEn}
+        </div>
+      </div>
+    `;
+  }
+
+  function toggleCtrl(key) {
+    if (!Object.prototype.hasOwnProperty.call(ctrlState, key)) return;
+    ctrlState[key] = !ctrlState[key];
+    document.getElementById('tog-' + key).classList.toggle('on', ctrlState[key]);
+    renderLedger();
+  }
+
+  function renderLedger() {
+    const isJa = currentLang === 'ja';
+    const delivered = ctrlState.deliver ? 10 : 7;
+    const rem = 10 - delivered;
+    const paid = 56 + (ctrlState.extraPay ? 24 : 0);
+    const cash = 100 - paid;
+    const remainingPayment = 80 - paid;
+    const closed = rem === 0 && remainingPayment === 0 && !ctrlState.withdraw;
+    const ownerLabel = ctrlState.transfer
+      ? (isJa ? '担当者 B（移管済）' : 'Owner B (Transferred)')
+      : (isJa ? '担当者 A' : 'Owner A');
+
+    const delivEl = document.getElementById('l-delivery-duty');
+    const closeEl = document.getElementById('l-overall-close');
+    document.getElementById('l-owner').textContent = ownerLabel;
+    document.getElementById('l-payment').textContent = `$${paid.toFixed(2)} / $${cash.toFixed(2)}`;
+    const payDutyEl = document.getElementById('l-payment-duty');
+    payDutyEl.textContent = remainingPayment === 0
+      ? (isJa ? '完了（$0.00）' : 'Fulfilled ($0.00)')
+      : `$${remainingPayment.toFixed(2)}`;
+    payDutyEl.style.color = remainingPayment === 0 ? 'var(--emerald)' : 'var(--amber)';
+
+    const pillEl = document.getElementById('ledger-pill');
+    const noteEl = document.getElementById('ledger-note');
+    const svgBox = document.getElementById('ledger-svg-container');
+
+    let barColor = '#9e5b06';
+    let barWidth = delivered === 10 ? 332 : 232;
+    let dutyStatusText = '';
+    let dutySubText = '';
+
+    // Distinguish Delivery Duty fulfillment vs Overall Transaction Closure
+    if (ctrlState.deliver) {
+      delivEl.textContent = isJa ? '納品義務完了（10 / 10 kg）' : 'Delivery Fulfilled (10 / 10 kg)';
+      delivEl.style.color = 'var(--emerald)';
+    } else {
+      delivEl.textContent = isJa ? `未完了（残 ${rem} kg 義務あり）` : `Incomplete (${rem} kg Duty Open)`;
+      delivEl.style.color = 'var(--amber)';
+    }
+
+    barColor = rem === 0 ? '#0e7c66' : '#9e5b06';
+    if (closed) {
+      closeEl.textContent = isJa ? '取引完了確定（全条件充足）' : 'Transaction Closed (Verified)';
+      closeEl.style.color = 'var(--emerald)';
+      pillEl.innerHTML = `<div class="v-badge v-emerald">${isJa ? '✓ 取引全体が完了：納品・全額支払・証拠確認' : '✓ CLOSED: Delivery, Full Payment & Evidence'}</div>`;
+      noteEl.textContent = isJa
+        ? '10kgすべての納品と80ドルの全額支払が確認され、保証根拠も有効なため、このモデルでは取引全体の完了を確定できます。'
+        : 'All 10 kg have been delivered, the full $80 has been paid, and the supporting evidence is valid. The model permits closure.';
+      dutyStatusText = isJa ? '納品・支払とも完了：取引確定' : 'Delivery & Payment Complete';
+      dutySubText = isJa ? 'すべての完了条件を充足' : 'All closure conditions satisfied';
+    } else {
+      const reasons = [];
+      if (rem > 0) reasons.push(isJa ? `未納 ${rem} kg` : `${rem} kg undelivered`);
+      if (remainingPayment > 0) reasons.push(isJa ? `未払 $${remainingPayment}` : `$${remainingPayment} unpaid`);
+      if (ctrlState.withdraw) reasons.push(isJa ? '証拠の再確認' : 'evidence review');
+      const reasonText = reasons.join(isJa ? '・' : ' / ');
+      closeEl.textContent = isJa ? '未確定（' + reasonText + '）' : 'Open (' + reasonText + ')';
+      closeEl.style.color = 'var(--amber)';
+      pillEl.innerHTML = `<div class="v-badge v-amber">${isJa ? '▲ 取引未完了：' : '▲ OPEN: '}${reasonText}</div>`;
+      let notes = [];
+      if (rem > 0) notes.push(isJa
+        ? (ctrlState.transfer ? `担当交代後も残り${rem}kgの納品義務は引き継がれます。` : `残り${rem}kgの納品義務が継続しています。`)
+        : (ctrlState.transfer ? `The ${rem} kg delivery duty survives handoff.` : `${rem} kg remain to be delivered.`));
+      if (remainingPayment > 0) notes.push(isJa
+        ? `支払いは${paid}ドルで、契約総額80ドルまで残り${remainingPayment}ドルです。`
+        : `$${paid} has been paid; $${remainingPayment} of the $80 contract remains unpaid.`);
+      if (ctrlState.withdraw) notes.push(isJa
+        ? '保証根拠の一部が取り消されたため再確認が必要です。'
+        : 'Withdrawn supporting evidence requires revalidation.');
+      noteEl.textContent = notes.join(isJa ? '' : ' ') + (isJa ? '残る条件を満たすまで取引全体の完了は保留されます。' : 'Overall closure remains pending until these conditions are satisfied.');
+      dutyStatusText = isJa ? '残る条件：' + reasonText : 'Open: ' + reasonText;
+      dutySubText = isJa ? '納品・支払・証拠を個別に確認' : 'Delivery, payment and evidence checked separately';
+    }
+
+    const repNaive = document.getElementById('rep-naive');
+    if (ctrlState.withdraw) {
+      repNaive.textContent = isJa ? '4件中 3件 正解（1件誤判定）' : '3 / 4 Correct (1 Error)';
+      repNaive.style.color = 'var(--crimson)';
+    } else {
+      repNaive.textContent = isJa ? '4件中 4件 正解（取消前）' : '4 / 4 Correct (Before)';
+      repNaive.style.color = 'var(--text)';
+    }
+
+    svgBox.innerHTML = `
+      <svg viewBox="0 0 380 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="8" width="348" height="44" rx="9" fill="#ffffff" stroke="#c2d1e4" stroke-width="1.5"/>
+        <text x="30" y="27" font-size="11" font-weight="800" fill="#0b1f3a">${isJa ? '元契約：コーヒー豆 10 kg（$8/kg）' : 'Origin Order: 10 kg Coffee ($8/kg)'}</text>
+        <text x="30" y="43" font-size="9.6" fill="#475569">${isJa ? `支払済：$${paid} ｜ 残現金：$${cash} ｜ 責任者：${ownerLabel}` : `Paid: $${paid} | Cash: $${cash} | Holder: ${ownerLabel}`}</text>
+
+        <text x="18" y="72" font-size="10" font-weight="800" fill="#33445c">${isJa ? '納品履行バー（全体 10 kg）' : 'Delivery Progress (10 kg)'}</text>
+        <rect x="18" y="80" width="332" height="23" rx="6" fill="#e2e8f0"/>
+        <rect x="18" y="80" width="${barWidth}" height="23" rx="6" fill="${barColor}"/>
+        <text x="30" y="95" font-size="10" font-weight="800" fill="#ffffff">${isJa ? `納品済 ${delivered} kg` : `Delivered ${delivered} kg`}</text>
+        ${rem > 0 ? `<text x="300" y="95" font-size="10" font-weight="800" fill="#9e5b06" text-anchor="middle">${isJa ? `未納 ${rem} kg` : `${rem} kg Open`}</text>` : ''}
+
+        <rect x="16" y="114" width="348" height="48" rx="9" fill="${closed ? '#e8f6f2' : '#fef7eb'}" stroke="${closed ? '#aee0d3' : '#f2d49b'}" stroke-width="1.5"/>
+        <text x="30" y="135" font-size="10.6" font-weight="800" fill="${closed ? '#0e7c66' : '#9e5b06'}">${dutyStatusText}</text>
+        <text x="30" y="151" font-size="9.6" fill="#33445c">${dutySubText}</text>
+
+        <rect x="16" y="172" width="348" height="26" rx="7" fill="#ffffff" stroke="#dde5f0"/>
+        <text x="30" y="189" font-size="9.6" font-weight="700" fill="#0b1f3a">
+          ${isJa
+            ? (ctrlState.withdraw ? '証拠取消後：現在行のみ 3/4 ／ 来歴保持C・D 4/4' : '「証拠取消」を押すと来歴破棄方式の誤判定が可視化されます')
+            : (ctrlState.withdraw ? 'Post-Withdrawal: Current-Only 3/4; C & D 4/4' : 'Click "Withdraw Evidence" to see information-loss failure')}
+        </text>
+      </svg>
+    `;
+  }
+
+  renderStaticIllustrations();
+  renderScenario();
+  renderLedger();
+</script>
+</body>
+</html>
