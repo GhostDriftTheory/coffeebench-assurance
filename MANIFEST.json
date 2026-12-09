@@ -46,6 +46,10 @@
       "sha256": "347f8bb5b8bb7c5c9ce3fb8e5656f5296336eccb330e2cde68fbcad2be16509c",
       "size_bytes": 20688
     },
+    "index.html": {
+      "sha256": "1f55c32a00b30980cc7fef94157313198d1557f1370dffe1998c36fada5ce1e4",
+      "size_bytes": 105240
+    },
     "requirements.lock": {
       "sha256": "e69ded1eb40464613802721dde385b1f1eb5792134857af93469f78a2394f9a3",
       "size_bytes": 523
