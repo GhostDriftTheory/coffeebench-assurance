@@ -22,6 +22,27 @@ Based on CoffeeBench v2 ([exact source revision](https://github.com/SakanaAI/Cof
 
 [Research report](REPORT.md) · [Machine-readable results](RESULT.json) · [Lean formalization](formal/CoffeeBenchAssurance.lean) · [Reproduce the study](#independent-verification-and-reproduction) · [日本語要旨](#日本語要旨)
 
+## One assurance semantics across economic activity and gray-zone decisions
+
+**A binary permission is not a complete assurance judgment.** Under a declared risk limit, an empty compatible-world set, universal noncompliance, and a mixture of compliant and noncompliant outcomes can all produce the same not-allowed result. They require different responses.
+
+The [four-way semantic bridge](formal/gray_zone/CoffeeGrayBridge.lean) connects CoffeeBench's original finite integer-load model to the independently developed [Gray-Zone Assurance mathematics](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/tree/366c4f693faaed3382817fce00013fbe296aaa0a). It establishes exact **PASS / FAIL / HOLD / INCONSISTENT** semantics while preserving the original permission rule: only PASS, with current model availability and independent authority, permits the action.
+
+For an upper limit of 3, the distinction is concrete:
+
+| Compatible totals | Assurance verdict | Permission with availability and authority |
+|---|---|---|
+| [3] | PASS | Allowed |
+| [4] | FAIL | Not allowed |
+| [0, 4] | HOLD | Not allowed |
+| [] | INCONSISTENT | Not allowed |
+
+Rather than develop a second independent certificate system, the bridge reuses the existing upper-bound theorem on both original and sign-reversed integer loads. This preserves the distinctions that matter for the declared threshold judgment even when all three unfavorable states share the same permission bit. The result is conditional on exact compatible-world coverage and the declared same-key product model; it is not a proof of arbitrary real-world auditing rules.
+
+**Verification:** four original evidence-withdrawal records and the native shipment record were recovered from the sealed evidence, and the new Lean bridge was checked with Lean 4.19.0. This is a retrospective formal and executable supplement, not a new timed experiment or evidence of economic superiority.
+
+[Mathematical conditions, counterexamples and reproduction](REPORT.md#cross-domain-four-way-assurance-bridge) · [Fresh verification receipt](formal/gray_zone/VERIFICATION.json)
+
 ## Extending the research value of CoffeeBench
 
 CoffeeBench provides a common environment in which agents trade, negotiate, manage inventories, make payments, and maintain accounts. An agent may meet its financial objective while creating unjustified transactions or unfulfilled obligations; conversely, restrictive controls may unnecessarily block legitimate activity.
@@ -147,8 +168,9 @@ CoffeeBench Assurance is an empirical and domain-specific contribution within a 
 | [Responsibility OS — Mathematical Foundations](https://github.com/GhostDriftTheory/responsibility-os-foundations) | Connects quantitative evidence to judgment, authority, actual effects, and outstanding obligations, including scoped reuse and independence under specified dependencies. |
 | [Beacon × Finite Closure — Mathematical Foundations of Assurance Economics](https://github.com/GhostDriftTheory/beacon-finite-closure-economics) | Formalizes goal-derived configuration, complexity absorption, preservation of legitimate choices, and the conditions for economically beneficial acquisition, reuse, and maintenance of assurance. |
 | [Formal Foundations of Verifiable AI Assurance](https://github.com/GhostDriftTheory/verifiable-ai-assurance-core) | Connects evidence from existing authentication, security, and operational infrastructure to business authorization and auditable execution, without assuming that those systems must be replaced. |
+| [Beacon × Finite Closure — Gray-Zone Assurance](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance) | Separates the compatible-world verdict from permission and formalizes evidence, authority and duty boundaries; the later [four-way bridge](formal/gray_zone/CoffeeGrayBridge.lean) connects the declared integer-threshold semantics here. |
 
-These references explain the wider research program. They are not a claim that all four repositories were imported into the timed implementations or jointly verified as a single software product. Exact source revisions and formal dependency graphs used in this study are preserved in the evidence archive. Verifiable AI Assurance Core is complementary research, not a claimed runtime dependency.
+These references explain the wider research program. They are not a claim that these repositories were imported into the timed implementations or jointly verified as a single software product. Exact source revisions and formal dependency graphs used in this study are preserved in the evidence archive. Verifiable AI Assurance Core is complementary research, not a claimed runtime dependency.
 
 The three levels of contribution should be read together, but not conflated:
 
@@ -192,7 +214,7 @@ python3 -B run.py verify --out ../CoffeeBench_Verification --lean /path/to/lean
 
 [formal/CoffeeBenchAssurance.lean](formal/CoffeeBenchAssurance.lean) connects the pinned theory sources to CoffeeBench-specific finite models through 22 named domain theorems and five record-derived checks, including the native transaction and four evidence-withdrawal replays. The build checks concrete quantities against native evidence, audits allowed transitive axioms, and requires rejection of six deliberately false model claims. The original four formal targets and their exact dependency closures are preserved and rebuilt into fresh output directories. The two ResponsibilityOS revisions required by distinct upstream graphs remain separate.
 
-The CoffeeBench-specific bridge was added after the timed experiment. It was not supplied to its workers and does not establish that their Python implementations are formal refinements of the Lean models. The [claim-to-evidence map](REPORT.md#claim-to-evidence-map) separates formal guarantees, supplementary mechanisms, measured worker behavior, and future hypotheses.
+The original CoffeeBench-specific bridge was added after the timed experiment. The later four-way extension is verified separately by [formal/gray_zone/verify.py](formal/gray_zone/verify.py); the original formal command and original receipt are unchanged. Neither bridge was supplied to the timed workers; neither establishes that their Python implementations are formal refinements of the Lean models. The [claim-to-evidence map](REPORT.md#claim-to-evidence-map) separates formal guarantees, supplementary mechanisms, measured worker behavior, and future hypotheses.
 
 ### Compact presentation, complete evidence
 
@@ -219,6 +241,8 @@ Sakana AIとあずさ監査法人によるCoffeeBenchは、AIエージェント�
 原典ランタイムを変更しない実験では、同一の追加証拠条件のもと、不適切な循環取引を阻止しながら正当な相互取引を許容することを、従来型の比較方式と当社方式の双方で確認しました。また、10kgの発注に対する7kgの納品と支払いの記録から、残る3kgの納品義務を保持し、証拠撤回後の判断を必要な情報から再現する仕組みを検証しました。観測できない意図は断定せず、許可と実際の結果、未履行の責任を区別します。
 
 これらを支える **Beacon × 有限閉包** は、保証目的から観測義務を逆算し、有限の証拠による判断、正当な選択肢、実行結果、責任の継続・承継、保証の再利用を一貫した数理構造として扱う研究です。外乱への対応、判断能力の蓄積、目的からの技術的設定の導出（直観親和性）、複雑性吸収、保証独立性、異種保証間の再利用を通じ、保証の意味を損なわず維持負担を抑制できる条件を研究しています。
+
+追加研究では、CoffeeBenchの有限整数負荷モデルとGray-Zone Assuranceの可能世界意味論をLean上で接続しました。旧来の実行許可条件を維持しながら、全件適合（PASS）、全件不適合（FAIL）、適合と不適合の混在（HOLD）、整合候補なし（INCONSISTENT）を区別し、既存の上限証明を符号反転した負荷にも再利用できることを、明示した対応条件の下で形式的に示しました。証拠・権限・利用可能性の妥当性は別途必要で、許可は履行完了を意味しません。これは個別領域の実験を共通の保証数理へ接続する成果であり、任意の会計・経済活動の保証や経済的優位を立証するものではありません。
 
 経済性については、同一の保証品質・業務完遂条件のもと、事前資産の利用可否を比較しました。限定された実験では双方が6/6の段階を完遂し、Dの実装時間は集計値で3.787%、総トークン数は10.957%少なくなりました。ただし、比較単位は2対応履歴・1seedで、個別履歴によって時間差の方向は異なり、非キャッシュ入力や別の実行時比較ではDに追加負担が生じました。事前資産の変更を伴わない再利用による因果効果、一般的な経済優位性、統計的非劣性、総金額の優位は立証していません。
 

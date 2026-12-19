@@ -127,7 +127,7 @@ The public Lean bridge is retrospective: it clarifies and checks model-level con
 | Frozen assets can be made available within a viable implementation workflow | Source seals, tool isolation, receipts, raw replay, normative audit | Main study: 12/12 stages, observed time/token table | Asset availability/adaptation; no Goal-reuse causal claim |
 | More complex changes may increase the value of shared assurance structure | Conditional theory of sufficient representations, local updates, and cost; a hypothesis beyond this study | Future studies must measure reuse, adaptation, support, and retained capabilities against a strong C | No measured complexity-dependent monetary advantage here |
 
-The new bridge's `permission` is a binary allowed/not-allowed projection. It does not formalize the whole `HOLD`/`VIOLATED` classification or every permission status of the experiment. For the four saved replays, the build script independently reconstructs the recorded three-valued judgment in Python; Lean checks the raw finite totals, nonempty upper-bound verdict, and binary permission. The shipment model retains undelivered quantity under the original contract with no applicable cancellation, waiver, or settlement. It does not define those other ways an obligation might legitimately be discharged.
+The original domain bridge's `permission` is a binary allowed/not-allowed projection. That original bridge does not formalize the whole `HOLD`/`VIOLATED` classification or every permission status of the experiment; the later threshold-model extension below addresses the former distinction under its explicit premises. For the four saved replays, the build script independently reconstructs the recorded three-valued judgment in Python; Lean checks the raw finite totals, nonempty upper-bound verdict, and binary permission. The shipment model retains undelivered quantity under the original contract with no applicable cancellation, waiver, or settlement. It does not define those other ways an obligation might legitimately be discharged.
 
 The bridge contains **22 named domain theorems**, supplemented by **five generated checks** binding the native transaction and four recorded withdrawal replays, including their raw finite totals, to Lean instances. Six deliberately false claims exercise the boundary: certifying an empty case set, conflating the post-withdrawal profiles, permitting a revoked recipient, erasing the remaining 3 kg after payment, treating permission as effect confirmation, and substituting an incorrect payment amount. Lean must reject all six. Positive permitted-action and completed-delivery fixtures prevent a rule that merely rejects every case from satisfying the intended model.
 
@@ -144,9 +144,71 @@ The formal bridge's theorem inventory and binding output accompany its build rec
 
 The original bundle contains four main targets and their 22-module closure, with exact Git blobs and SHA-256 values in `P/research/formal_bundle/SOURCES.json`. The foundational graph's older ResponsibilityOS version is deliberately not replaced by the newer version. All graphs are rebuilt with Lean 4.19.0 and warnings treated as errors, without reusing project `.olean` objects. The transitive-axiom audit permits only `propext`, `Classical.choice`, and `Quot.sound`. Declaration counts from overlapping dependency graphs are not summed into a purported independent theorem total.
 
+## Cross-domain four-way assurance bridge
+
+This retrospective extension connects the original CoffeeBench finite integer-load model to the actual Gray-Zone Core predicates, not merely to identically named labels. The original empirical results, source seal, original formal receipt and permission rule are unchanged.
+
+### Exact correspondence and certificate reuse
+
+Let `W` be the current compatible-world set, `load : W → Int` the load for the action, `L` its integer limit, and `X` the finite list produced by CoffeeBench. The essential adequacy condition for this projection is `∀ x, x ∈ X ↔ ∃ w ∈ W, load w = x`. The declared action predicate is `load w ≤ L`. Under that condition, nonemptiness and both positive and negative universal guarantees agree with Gray-Zone; list order and multiplicity are immaterial to this threshold judgment, not necessarily to provenance or future changes.
+
+| Verdict | Necessary and sufficient condition | Legacy numerical result |
+|---|---|---|
+| PASS | X is nonempty and every x in X is ≤ L | CERTIFIED |
+| FAIL | X is nonempty and every x in X is > L | VIOLATED |
+| HOLD | There exist both a complying and a noncomplying value | HOLD |
+| INCONSISTENT | X is empty | `rawVerdict = none`; no general Python empty-case mapping claimed |
+
+`pass_gray_iff`, `fail_gray_iff`, `hold_gray_iff`, `hold_witnesses_iff`, `inconsistent_gray_iff` and `guaranteed_projection_iff` prove the correspondences using the imported `GrayZone.Core.Guaranteed`; `gray_summary_preserves_class` proves sufficiency of the actual `SameSummary` for this threshold. An empty projected set indicates inconsistency only with an adequate, complete candidate model; missing data, an unavailable model or an unspecified action is not itself proof of contradictory real-world evidence.
+
+For integer loads, `L < x ↔ -x ≤ -L-1`. Thus the existing exact upper-certificate theorem can be applied to the original and sign-reversed buckets. `rawTotals_neg` and `certificate_class_exact` prove that this pair recovers the full verdict for the same selected keys, active masks and complete Cartesian products of left/right candidates at each key. No independent lower-bound proof system is required. The exact, same-context summaries are a premise: the internal Lean `fromChecks` does not validate arbitrary untrusted certificate pairs, and the Python checker rejects structurally impossible pairs but cannot authenticate evidence or certify their completeness. Correlated candidates not represented by the declared Cartesian product require an appropriate replacement model.
+
+### Authority, responsibility and loss of information
+
+`permission_iff`, `legacy_projection` and `profile_permission_exact` show that permission holds exactly when PASS, availability and current authority all hold. PASS alone confers no authority, and a denied action is not necessarily noncompliant. Under their explicit reliance and closure premises, `recovered_permission_preserves_pending_review` and `denied_reliance_opens_review` also connect current permission to the Gray-Zone duty model; permission or payment is not automatically closure.
+
+At L = 3, [4], [0, 4] and [] respectively give FAIL, HOLD and INCONSISTENT, all denied. The first two share both their upper maximum and the old nonempty upper-bound check; the new Lean `no_upper_decoder` and `no_binary_decoder` prove that neither the maximum alone nor a permission bit can universally reconstruct this verdict. [3] correctly yields PASS, but removing availability or authority defeats permission. A synthetic correlation control distinguishes [2, 2] from an inappropriate product [0, 2, 2, 4]. These are mathematical counterexamples, not new observed business episodes.
+
+### Evidence reuse and fresh verification
+
+Four previously recorded withdrawal/replay instances are used at the original limit 3 and selected keys [0, 1, 2, 3]:
+
+| Recorded profile | Evidence withdrawn | Raw totals | Four-way verdict | Legacy permit |
+|---|---|---|---|---|
+| 3 | No | [2, 0] | PASS | true |
+| 3 | Yes | [0, 4, 2, 0] | HOLD | false |
+| 1 | No | [2, 0] | PASS | true |
+| 1 | Yes | [2, 2, 2, 0] | PASS | true |
+
+The four rows agree with the original recorded numerical classifications and permission bits; no recorded FAIL or INCONSISTENT instance is invented. The original 10 kg order, 7 kg delivery, $56 payment and 3 kg remaining obligation are separately checked. The original pinned raw-record extraction and formal verification are rerun from the restored sealed evidence; `record_0`–`record_3` and `native_duty_separate` bind the corresponding instances in the new proof.
+
+The independent finite checker compares the witness, dual upper-check and extrema definitions in 27,342 list/threshold cases, 109,368 permission-gate cases, and 524,880 bucket/threshold cases (104,976 bucket contexts), in addition to named controls. These validations are exhaustive only over the enumerated finite test domains; the universal model-level results are the Lean theorems. No new model calls or new economic observations are involved.
+
+The [Lean source](formal/gray_zone/CoffeeGrayBridge.lean) contains 30 named public theorems and four private helper theorems. It imports `CoffeeBenchAssurance` and `GrayZone.Core` at the exact pinned revisions below. The [separate verification receipt](formal/gray_zone/VERIFICATION.json) records fresh compilation with warnings treated as errors, transitive-axiom audit allowing only `propext`, `Classical.choice`, `Quot.sound`, and rejection of four deliberately false propositions. The audit covered 55 theorems and 84 safe declarations including generated declarations; these counts are not independent theorem totals. The fresh build of the original CoffeeBench graph and the pinned Gray Core are distinguished from the existing CI results. The original `formal/VERIFICATION.json` remains a historical receipt.
+
+### Independent reproduction of the extension
+
+Use Python 3.12, Git, and Lean/Lake 4.19.0. In addition to this updated checkout (the current directory in the commands), prepare separate, clean checkouts of the original dependency revisions. Mathlib acquisition may require network access; the bridge, old Coffee proofs, and imported Gray Core are rebuilt. The verifier explicitly checks the pins and writes to a fresh output directory. The original `run.py formal` still verifies the original model, not the extension.
+
+```sh
+git clone https://github.com/GhostDriftTheory/coffeebench-assurance.git ../coffee-pinned
+git -C ../coffee-pinned checkout --detach 0e9a4d605bfb3ceaff31fabb581c8ad34a305c5a
+git clone https://github.com/GhostDriftTheory/beacon-gray-zone-assurance.git ../gray-pinned
+git -C ../gray-pinned checkout --detach 366c4f693faaed3382817fce00013fbe296aaa0a
+(cd ../gray-pinned && lake exe cache get Mathlib.Data.Set.Basic Mathlib.Data.Finset.Card)
+LEAN="$(cd ../gray-pinned && elan which lean)"
+python3 -B formal/gray_zone/verify.py --formal \
+  --coffee ../coffee-pinned --gray ../gray-pinned --lean "$LEAN" \
+  --out ../coffee-gray-fresh
+```
+
+The Mathlib revision is `c44e0c8ee63ca166450922a373c7409c5d26b00b`; the imported Gray Core Git blob is `544ed8d7580e5d78ffe688725cb935db43890b84`. Running only `python3 -B formal/gray_zone/verify.py --coffee ../coffee-pinned` checks the finite cases and pinned receipt projection, not fresh Lean or independent raw-record extraction. The package integrity workflow covers the new files through the manifest; it does not automatically run this separate integrated proof.
+
+**Remaining boundaries.** This does not prove a refinement of the Python workers, correctness of candidate generation for arbitrary real-world auditing or logistics rules, authenticity of evidence or authority inputs, completeness of untrusted exported certificates, applicability to arbitrary noninteger loads or correlated worlds, legal or accounting compliance, cryptographic attestation, or measured economic benefit. Future proof work may address those independently of the exact integer-threshold bridge.
+
 ## Reproduction and environment
 
-The public wrapper distinguishes byte integrity, historical replay, fresh software execution, and fresh formal compilation. The exact commands are in [README.md](README.md#reproduce-without-new-model-calls). All outputs use a fresh directory outside the package, with the restored original under `<out>/source/`. New execution times describe the rerun environment; they do not replace the original economic observations.
+The public wrapper distinguishes byte integrity, historical replay, fresh software execution, and fresh formal compilation. The exact commands are in [README.md](README.md#independent-verification-and-reproduction). All outputs use a fresh directory outside the package, with the restored original under `<out>/source/`. New execution times describe the rerun environment; they do not replace the original economic observations.
 
 **Python and isolation.** Use Linux and Python 3.12 with the standard library. Install `bubblewrap` and the `util-linux` tools, including `unshare`. A Debian/Ubuntu installation can use `sudo apt-get update` followed by `sudo apt-get install bubblewrap util-linux`. Package versions depend on the distribution; the original recorded environment used bubblewrap 0.12.0 and util-linux 2.41.5. The executable namespace probe is the acceptance criterion. A kernel, container, seccomp policy, or host policy that forbids unprivileged user/network namespaces is incompatible with the isolated execution tracks. Do not disable their isolation checks or treat a skipped execution as a pass. See the preserved `P/research/REPRODUCTION.md` for the original probe and mount details.
 

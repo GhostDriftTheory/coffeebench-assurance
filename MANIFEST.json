@@ -19,12 +19,12 @@
       "size_bytes": 2898
     },
     "README.md": {
-      "sha256": "bc965e4d6e7098d0014d71c2634dba3aa22af29da603efc6fbe7489ab105928a",
-      "size_bytes": 26542
+      "sha256": "806f49aa5a2efa940fa8952d5e8e7df297dbb262f6a538be293f6b4e6c312276",
+      "size_bytes": 29988
     },
     "REPORT.md": {
-      "sha256": "3fe64ad7e6e5036cf1bbd14abe0f3c62b2eafb3d02070da9c693e7c69e92095e",
-      "size_bytes": 28404
+      "sha256": "b4009660e4e6e471a02d71e2d3e34055496a2b85df824a7df6eb3050ea7c83e2",
+      "size_bytes": 36580
     },
     "RESULT.json": {
       "sha256": "14bf9c371bd84cdbf465e4bbe24a5577fbd3210e864b4c91fa52463e98681a42",
@@ -41,6 +41,18 @@
     "formal/VERIFICATION.json": {
       "sha256": "01da7977c3804365fb828ed6a00631abecddac3a5ce964d371b55b742e747519",
       "size_bytes": 12206
+    },
+    "formal/gray_zone/CoffeeGrayBridge.lean": {
+      "sha256": "73629418a95041c9ae2d97fba9f48b65171fe87e4b1e09c54807437756088212",
+      "size_bytes": 17787
+    },
+    "formal/gray_zone/VERIFICATION.json": {
+      "sha256": "b5d93e0ca485be78d0f7fb95cbe49697c1262eb81a2971cff41c69e99128cc04",
+      "size_bytes": 6493
+    },
+    "formal/gray_zone/verify.py": {
+      "sha256": "49df7a097a7e6d4b28e670970839d84083520a44c455c36f13fb702f0ab0de35",
+      "size_bytes": 16021
     },
     "formal/verify.py": {
       "sha256": "347f8bb5b8bb7c5c9ce3fb8e5656f5296336eccb330e2cde68fbcad2be16509c",

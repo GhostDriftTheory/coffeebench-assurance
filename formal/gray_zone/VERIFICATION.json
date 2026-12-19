@@ -1,0 +1,219 @@
+{
+  "schema": "coffeebench-gray-zone-integration-verification-v1",
+  "checked_on": "2026-12-19",
+  "status": "PASS",
+  "scope": "Retrospective integer-threshold model bridge, exact same-context compatible-world projection and bucket-product certificates; no whole-program refinement or empirical superiority claim.",
+  "input_revisions": {
+    "coffee": "0e9a4d605bfb3ceaff31fabb581c8ad34a305c5a",
+    "gray": "366c4f693faaed3382817fce00013fbe296aaa0a",
+    "gray_core_git_blob": "544ed8d7580e5d78ffe688725cb935db43890b84",
+    "gray_core_sha256": "b64d35ef8c28a4fbfae449ab2736698cfce32610eb80b840bf8c923893b2c708",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+  },
+  "verifier_sha256": "49df7a097a7e6d4b28e670970839d84083520a44c455c36f13fb702f0ab0de35",
+  "named_public_theorems": [
+    "raw_none_iff",
+    "negative_check_iff",
+    "checks_exclusive",
+    "classification_spec",
+    "worlds_nonempty_iff",
+    "inconsistent_gray_iff",
+    "pass_gray_iff",
+    "fail_gray_iff",
+    "hold_gray_iff",
+    "hold_witnesses_iff",
+    "projection_nonempty_iff",
+    "guaranteed_projection_iff",
+    "gray_summary_preserves_class",
+    "rawTotals_neg",
+    "certificate_class_exact",
+    "permission_iff",
+    "legacy_projection",
+    "profile_permission_exact",
+    "upper_collision",
+    "no_upper_decoder",
+    "binary_collision",
+    "no_binary_decoder",
+    "record_0",
+    "record_1",
+    "record_2",
+    "record_3",
+    "boundary_and_gates",
+    "recovered_permission_preserves_pending_review",
+    "denied_reliance_opens_review",
+    "native_duty_separate"
+  ],
+  "private_helper_theorems": [
+    "neg_shift",
+    "neg_append",
+    "pairLoads_neg",
+    "bucket_neg"
+  ],
+  "warnings_as_errors": true,
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "fresh_record_extraction": {
+    "status": "PASS",
+    "original_raw_input_sha256": {
+      "research/formal_bundle/SOURCES.json": "5d01f8da2af7ca32c327abc3546103ddf7f43c1b8951ec9b78cc3ddb22bb7983",
+      "research/build_formal_bundle.py": "b479b9611d91760bf58586efe39c35c4b0fabce9ad50fb5247ceb5e7998619fb",
+      "results/research_runtime/native_origin.json": "52f74a6da31b37a264dc47b974829122215951b35068ffb72d8fffbabccd9791",
+      "results/research_runtime/responsibility_replay.json": "4948160b6ce3be77f8954142089ef0a5f4f2f0fd1429acc0dd36b6b1f8c9767a"
+    },
+    "record_projection_sha256": "dc7cda6ba39c3de24e90087583a34dbd1f9808ee1ab6d163a9940602e1f9af8a",
+    "native": {
+      "ordered_kg": 10,
+      "delivered_kg": 7,
+      "remaining_kg": 3,
+      "price_cents_per_kg": 800,
+      "paid_cents": 5600,
+      "initial_cash_cents": 10000,
+      "observed_cash_cents": 4400,
+      "identity_projection": "The one original order and its holder are nominal aliases 0; original IDs remain bound in the hashed receipt."
+    },
+    "original_modules_rebuilt": 22,
+    "original_generated_record_checks": 5,
+    "original_false_claims_rejected": 6,
+    "original_axiom_audits": [
+      {
+        "group": "responsibility",
+        "status": "PASS",
+        "theorems": 1468,
+        "safe_declarations": 2820
+      },
+      {
+        "group": "foundations",
+        "status": "PASS",
+        "theorems": 1317,
+        "safe_declarations": 2562
+      },
+      {
+        "group": "economics",
+        "status": "PASS",
+        "theorems": 386,
+        "safe_declarations": 665
+      }
+    ]
+  },
+  "negative_diagnostics": [
+    {
+      "status": "REJECTED_AS_REQUIRED",
+      "diagnostic": "Negative0.lean:3:38: error: tactic 'decide' proved that the proposition\n  classify 3 [] = Verdict.pass\nis false"
+    },
+    {
+      "status": "REJECTED_AS_REQUIRED",
+      "diagnostic": "Negative1.lean:3:51: error: tactic 'decide' proved that the proposition\n  classify 3 [4] = classify 3 [0, 4]\nis false"
+    },
+    {
+      "status": "REJECTED_AS_REQUIRED",
+      "diagnostic": "Negative2.lean:3:47: error: tactic 'decide' proved that the proposition\n  permit Verdict.pass true false = true\nis false"
+    },
+    {
+      "status": "REJECTED_AS_REQUIRED",
+      "diagnostic": "Negative3.lean:3:39: error: tactic 'decide' proved that the proposition\n  classify 3 [3] = Verdict.fail\nis false"
+    }
+  ],
+  "fresh_verifier_result": {
+    "finite_status": "PASS",
+    "lean": {
+      "status": "PASS",
+      "lean_version": "4.19.0",
+      "lean_binary_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+      "source_sha256": "73629418a95041c9ae2d97fba9f48b65171fe87e4b1e09c54807437756088212",
+      "coffee_fresh": "PASS",
+      "gray_core_fresh": "PASS",
+      "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "negative_claims_rejected": 4,
+      "axiom_audit": "COFFEE_GRAY_AXIOM_AUDIT: 55 theorems; 84 declarations."
+    },
+    "new_model_calls": 0,
+    "receipt_status": "PINNED_RECEIPT_HASH_AND_PROJECTION_VERIFIED",
+    "replays": [
+      {
+        "profile": 3,
+        "withdrawn": false,
+        "totals": [
+          2,
+          0
+        ],
+        "bounds": [
+          0,
+          2
+        ],
+        "legacy_judgment": "CERTIFIED",
+        "verdict": "PASS",
+        "allowed": true,
+        "closed": false
+      },
+      {
+        "profile": 3,
+        "withdrawn": true,
+        "totals": [
+          0,
+          4,
+          2,
+          0
+        ],
+        "bounds": [
+          0,
+          4
+        ],
+        "legacy_judgment": "HOLD",
+        "verdict": "HOLD",
+        "allowed": false,
+        "closed": false
+      },
+      {
+        "profile": 1,
+        "withdrawn": false,
+        "totals": [
+          2,
+          0
+        ],
+        "bounds": [
+          0,
+          2
+        ],
+        "legacy_judgment": "CERTIFIED",
+        "verdict": "PASS",
+        "allowed": true,
+        "closed": false
+      },
+      {
+        "profile": 1,
+        "withdrawn": true,
+        "totals": [
+          2,
+          2,
+          2,
+          0
+        ],
+        "bounds": [
+          0,
+          2
+        ],
+        "legacy_judgment": "CERTIFIED",
+        "verdict": "PASS",
+        "allowed": true,
+        "closed": false
+      }
+    ],
+    "finite_checks": {
+      "list_count": 3906,
+      "list_threshold_checks": 27342,
+      "permission_checks": 109368,
+      "verdict_counts": {
+        "PASS": 9604,
+        "FAIL": 5699,
+        "HOLD": 12032,
+        "INCONSISTENT": 7
+      },
+      "bucket_contexts": 104976,
+      "bucket_threshold_checks": 524880,
+      "named_controls": "PASS"
+    }
+  }
+}
